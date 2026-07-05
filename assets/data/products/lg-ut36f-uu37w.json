@@ -9,8 +9,8 @@
   "powerKw": 9.5,
   "size": "36",
   "compressor": "inverter",
-  "isAvailable": true,
-  "availabilityStatus": "Есть в наличии",
+  "isAvailable": false,
+  "availabilityStatus": "Нет в наличии",
   "description": "Кассетная инверторная система для офиса, магазина или коммерческого помещения.",
   "specs": [
     "Тип: кассетная сплит-система",

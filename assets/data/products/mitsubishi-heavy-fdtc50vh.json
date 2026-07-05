@@ -4,7 +4,7 @@
   "brand": "Mitsubishi Heavy",
   "price": 410000,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/cassette/mitsubishi-heavy.png",
   "imageAlt": "Кондиционер Mitsubishi Heavy FDTC50VH",
   "powerKw": 5,
   "size": "18",

@@ -966,6 +966,7 @@ body.has-quote-cart-bar .back-to-top {
 }
 
 .quote-cart-item {
+  position: relative;
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 22px;
@@ -1074,11 +1075,12 @@ body.has-quote-cart-bar .back-to-top {
 
 .quote-cart-item__limit-tooltip {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
+  left: 20px;
+  right: 20px;
+  bottom: 88px;
   z-index: 5;
-  width: max-content;
-  max-width: min(260px, calc(100vw - 64px));
+  width: auto;
+  max-width: none;
   padding: 10px 12px;
   border: 1px solid rgba(234, 88, 12, 0.22);
   border-radius: 14px;
@@ -1116,7 +1118,7 @@ body.has-quote-cart-bar .back-to-top {
 .quote-cart-item__limit-tooltip::after {
   content: "";
   position: absolute;
-  right: 30px;
+  left: var(--quote-cart-tooltip-arrow-left, calc(50% - 6px));
   bottom: -7px;
   width: 12px;
   height: 12px;

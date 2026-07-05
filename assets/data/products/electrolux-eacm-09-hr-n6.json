@@ -4,7 +4,7 @@
   "brand": "Electrolux",
   "price": 36990,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/portable/electrolux.jpg",
   "imageAlt": "Кондиционер Electrolux EACM-09 HR/N6",
   "powerKw": 2.6,
   "size": "09",

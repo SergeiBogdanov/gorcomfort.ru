@@ -902,6 +902,7 @@ async function initShopCatalog() {
         typeof product.imageAlt === "string" && product.imageAlt.trim()
           ? product.imageAlt
           : product.title || "Фотография товара скоро появится",
+      isVisible: product.isVisible !== false,
       isAvailable: product.isAvailable !== false,
       specs: Array.isArray(product.specs) ? product.specs : [],
     };
@@ -1051,19 +1052,23 @@ async function initShopCatalog() {
   }
 
   function hideProductLimitTooltips(exceptTooltip = null) {
-    grid.querySelectorAll("[data-product-limit-tooltip]").forEach((tooltip) => {
+    const tooltipRoots = [grid, productModal].filter((root) => root instanceof HTMLElement);
+
+    tooltipRoots.forEach((root) => {
+      root.querySelectorAll("[data-product-limit-tooltip]").forEach((tooltip) => {
       if (!(tooltip instanceof HTMLElement) || tooltip === exceptTooltip) return;
 
       window.clearTimeout(Number(tooltip.dataset.hideTimeout) || 0);
       tooltip.classList.remove("is-visible");
       delete tooltip.dataset.hideTimeout;
+      });
     });
   }
 
-  function showProductLimitTooltip(trigger) {
+  function showProductAddTooltip(trigger, message = "Максимум 10 товаров в заявке") {
     if (!(trigger instanceof HTMLElement)) return;
 
-    const container = trigger.closest("[data-product-quote]");
+    const container = trigger.closest("[data-product-quote]") || trigger.closest(".product-modal__actions");
     if (!(container instanceof HTMLElement)) return;
 
     let tooltip = container.querySelector("[data-product-limit-tooltip]");
@@ -1072,10 +1077,10 @@ async function initShopCatalog() {
       tooltip.className = "product-card__limit-tooltip";
       tooltip.setAttribute("data-product-limit-tooltip", "");
       tooltip.setAttribute("role", "alert");
-      tooltip.textContent = "Максимум 10 товаров в заявке";
       container.appendChild(tooltip);
     }
 
+    tooltip.textContent = message;
     hideProductLimitTooltips(tooltip);
     window.clearTimeout(Number(tooltip.dataset.hideTimeout) || 0);
     tooltip.classList.add("is-visible");
@@ -1086,6 +1091,17 @@ async function initShopCatalog() {
     }, 2600);
 
     tooltip.dataset.hideTimeout = String(timeout);
+  }
+
+  function getAddProductRejectionMessage() {
+    const reason =
+      typeof window.quoteCartApi?.getLastAddProductRejection === "function"
+        ? window.quoteCartApi.getLastAddProductRejection()
+        : "";
+
+    return reason === "unavailable"
+      ? "Кондиционера нет в наличии"
+      : "Максимум 10 товаров в заявке";
   }
 
   function applyFilters() {
@@ -1293,7 +1309,7 @@ async function initShopCatalog() {
     if (requestButton instanceof HTMLElement) {
       const wasAdded = window.quoteCartApi?.addProduct(product);
       if (wasAdded === false) {
-        showProductLimitTooltip(requestButton);
+        showProductAddTooltip(requestButton, getAddProductRejectionMessage());
       }
       requestButton.blur();
       syncProductCardCounters();
@@ -1302,7 +1318,7 @@ async function initShopCatalog() {
     if (incrementButton instanceof HTMLElement) {
       const wasAdded = window.quoteCartApi?.addProduct(product);
       if (wasAdded === false) {
-        showProductLimitTooltip(incrementButton);
+        showProductAddTooltip(incrementButton, getAddProductRejectionMessage());
       }
       incrementButton.blur();
       syncProductCardCounters();
@@ -1329,9 +1345,18 @@ async function initShopCatalog() {
 
   if (productModalRequestButton instanceof HTMLButtonElement) {
     productModalRequestButton.addEventListener("click", () => {
+      let wasAdded = false;
+
       if (activeProduct) {
-        window.quoteCartApi?.addProduct(activeProduct);
+        wasAdded = window.quoteCartApi?.addProduct(activeProduct) === true;
       }
+
+      if (!wasAdded) {
+        showProductAddTooltip(productModalRequestButton, getAddProductRejectionMessage());
+        productModalRequestButton.blur();
+        return;
+      }
+
       closeProductModal();
     });
   }
@@ -1371,7 +1396,7 @@ async function initShopCatalog() {
       })
     );
 
-    products = productResponses.map(normalizeProduct);
+    products = productResponses.map(normalizeProduct).filter((product) => product.isVisible);
     populateFilters(products);
     searchInput.value = "";
     appliedSearchQuery = "";

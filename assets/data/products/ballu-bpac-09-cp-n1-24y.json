@@ -4,7 +4,7 @@
   "brand": "Ballu",
   "price": 31990,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/portable/ballu.jpg",
   "imageAlt": "Кондиционер Ballu BPAC-09 CP/N1_24Y",
   "powerKw": 2.6,
   "size": "09",

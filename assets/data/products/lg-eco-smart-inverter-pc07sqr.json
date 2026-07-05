@@ -9,8 +9,8 @@
   "powerKw": 2.14,
   "size": "07",
   "compressor": "inverter",
-  "isAvailable": true,
-  "availabilityStatus": "Есть в наличии",
+  "isAvailable": false,
+  "availabilityStatus": "Нет в наличии",
   "description": "Инверторный кондиционер LG с Wi‑Fi для небольшой комнаты или спальни.",
   "specs": [
     "Холодопроизводительность: 2.14 кВт",

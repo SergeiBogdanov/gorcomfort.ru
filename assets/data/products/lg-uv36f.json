@@ -9,8 +9,8 @@
   "powerKw": 9.5,
   "size": "36",
   "compressor": "inverter",
-  "isAvailable": true,
-  "availabilityStatus": "Есть в наличии",
+  "isAvailable": false,
+  "availabilityStatus": "Нет в наличии",
   "description": "Подпотолочная инверторная система для коммерческих помещений без подвесного потолка.",
   "specs": [
     "Тип: подпотолочная сплит-система",
