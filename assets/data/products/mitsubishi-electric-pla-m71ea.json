@@ -4,7 +4,7 @@
   "brand": "Mitsubishi Electric",
   "price": 520000,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/cassette/mitsubishi-electric.png",
   "imageAlt": "Кондиционер Mitsubishi Electric PLA-M71EA",
   "powerKw": 7.1,
   "size": "24",

@@ -4,7 +4,7 @@
   "brand": "Gree",
   "price": 59900,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/wall-mounted/gree.jpg",
   "imageAlt": "Кондиционер Gree Bora Inverter GWH09AAB-K3DNA2A",
   "powerKw": 2.5,
   "size": "09",

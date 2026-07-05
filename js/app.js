@@ -27,6 +27,7 @@ function initQuoteCartBar() {
   let cartBar = null;
   let successToastTimeout = 0;
   let lastFocusedTrigger = null;
+  let lastAddProductRejection = "";
   let isCartModalOpen = false;
 
   function safeParseCart(value) {
@@ -536,19 +537,28 @@ function initQuoteCartBar() {
   function showCartLimitTooltip(trigger) {
     if (!(trigger instanceof HTMLElement)) return;
 
-    const counter = trigger.closest(".quote-cart-item__counter");
-    if (!(counter instanceof HTMLElement)) return;
+    const item = trigger.closest("[data-quote-cart-item]");
+    if (!(item instanceof HTMLElement)) return;
 
-    let tooltip = counter.querySelector("[data-quote-cart-limit-tooltip]");
+    let tooltip = item.querySelector("[data-quote-cart-limit-tooltip]");
     if (!(tooltip instanceof HTMLElement)) {
       tooltip = document.createElement("span");
       tooltip.className = "quote-cart-item__limit-tooltip";
       tooltip.setAttribute("data-quote-cart-limit-tooltip", "");
       tooltip.setAttribute("role", "alert");
       tooltip.textContent = "Максимум 10 товаров в заявке";
-      counter.appendChild(tooltip);
+      item.appendChild(tooltip);
     }
 
+    const itemRect = item.getBoundingClientRect();
+    const triggerRect = trigger.getBoundingClientRect();
+    const tooltipLeft = Number.parseFloat(window.getComputedStyle(tooltip).left) || 0;
+    const arrowLeft = Math.min(
+      Math.max(triggerRect.left + triggerRect.width / 2 - itemRect.left - tooltipLeft - 6, 28),
+      Math.max(28, itemRect.width - tooltipLeft * 2 - 40)
+    );
+
+    tooltip.style.setProperty("--quote-cart-tooltip-arrow-left", `${arrowLeft}px`);
     hideCartLimitTooltips(tooltip);
     window.clearTimeout(Number(tooltip.dataset.hideTimeout) || 0);
     tooltip.classList.add("is-visible");
@@ -837,11 +847,18 @@ function initQuoteCartBar() {
   window.quoteCartApi = {
     addProduct(product) {
       if (!product || typeof product !== "object" || !product.id) {
+        lastAddProductRejection = "invalid";
+        return false;
+      }
+
+      if (product.isAvailable === false) {
+        lastAddProductRejection = "unavailable";
         return false;
       }
 
       const cart = readCart();
       if (!canAddUnits(cart, 1)) {
+        lastAddProductRejection = "limit";
         setLimitWarningState(true);
         renderAllCartUi();
         dispatchCartUpdated();
@@ -872,7 +889,11 @@ function initQuoteCartBar() {
       writeCart(cart);
       renderAllCartUi();
       dispatchCartUpdated();
+      lastAddProductRejection = "";
       return true;
+    },
+    getLastAddProductRejection() {
+      return lastAddProductRejection;
     },
     decrementProduct(id) {
       if (!id) {

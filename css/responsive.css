@@ -32,6 +32,10 @@
 /* ===== 1180 ===== */
 
 @media (max-width: 1180px) {
+  .shop-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .site-header__inner {
     gap: 18px;
   }
@@ -1699,6 +1703,13 @@
   .quote-cart-item__counter {
     width: min(100%, 174px);
     min-width: 0;
+  }
+
+  .quote-cart-item__limit-tooltip {
+    left: 12px;
+    right: 12px;
+    bottom: 62px;
+    padding: 9px 10px;
   }
 
   .quote-cart-item__sum {

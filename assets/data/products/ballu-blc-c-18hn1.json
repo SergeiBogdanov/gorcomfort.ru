@@ -4,7 +4,7 @@
   "brand": "Ballu",
   "price": 135000,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/cassette/ballu.jpg",
   "imageAlt": "Кондиционер Ballu BLC_C-18HN1",
   "powerKw": 5.3,
   "size": "18",

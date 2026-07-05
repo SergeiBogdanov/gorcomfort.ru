@@ -9,8 +9,8 @@
   "powerKw": 2.64,
   "size": "09",
   "compressor": "inverter",
-  "isAvailable": true,
-  "availabilityStatus": "Есть в наличии",
+  "isAvailable": false,
+  "availabilityStatus": "Нет в наличии",
   "description": "Инверторный кондиционер для комнаты до 25 м² с тихой работой.",
   "specs": [
     "Холодопроизводительность: 2.64 кВт",

@@ -1703,8 +1703,8 @@ a.contacts-item__value:focus-visible {
 
 .shop-catalog__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
   margin-top: 18px;
 }
 
@@ -1792,22 +1792,22 @@ a.contacts-item__value:focus-visible {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 14px;
-  padding-top: 18px;
+  gap: 12px;
+  padding-top: 16px;
 }
 
 .product-card__header {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .product-card__title {
   margin: 0;
   color: var(--text);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 .product-card__meta {
@@ -1817,7 +1817,7 @@ a.contacts-item__value:focus-visible {
 .product-card__price {
   margin: 0;
   color: var(--brand-blue);
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 800;
   line-height: 1;
   white-space: nowrap;
@@ -1836,14 +1836,15 @@ a.contacts-item__value:focus-visible {
 }
 
 .product-card__actions {
+  grid-template-columns: 1fr;
   margin-top: auto;
   padding-top: 6px;
 }
 
 .product-card__button {
-  min-height: 56px;
-  padding-inline: 22px;
-  font-size: 0.98rem;
+  min-height: 50px;
+  padding-inline: 18px;
+  font-size: 0.94rem;
 }
 
 .product-card__quote {
@@ -2084,6 +2085,7 @@ a.contacts-item__value:focus-visible {
 }
 
 .product-modal__actions {
+  position: relative;
   margin: 0;
 }
 

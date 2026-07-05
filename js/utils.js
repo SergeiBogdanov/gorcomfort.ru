@@ -48,7 +48,6 @@ function isValidPersonName(value) {
 }
 
 const bodyScrollLockKeys = new Set();
-let bodyScrollLockY = 0;
 
 function lockBodyScroll(key = "modal") {
   if (bodyScrollLockKeys.has(key)) {
@@ -62,13 +61,7 @@ function lockBodyScroll(key = "modal") {
     return;
   }
 
-  bodyScrollLockY = window.scrollY || document.documentElement.scrollTop || 0;
   document.body.classList.add("is-modal-open");
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${bodyScrollLockY}px`;
-  document.body.style.left = "0";
-  document.body.style.right = "0";
-  document.body.style.width = "100%";
   document.body.style.overflow = "hidden";
 }
 
@@ -84,13 +77,7 @@ function unlockBodyScroll(key = "modal") {
   }
 
   document.body.classList.remove("is-modal-open");
-  document.body.style.position = "";
-  document.body.style.top = "";
-  document.body.style.left = "";
-  document.body.style.right = "";
-  document.body.style.width = "";
   document.body.style.overflow = "";
-  window.scrollTo(0, bodyScrollLockY);
 }
 
 function syncBodyScrollLock(key, shouldLock) {

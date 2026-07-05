@@ -4,7 +4,7 @@
   "brand": "TCL",
   "price": 175000,
   "currency": "RUB",
-  "image": "./assets/images/products/_defaults/conditioner-default.jpg",
+  "image": "./assets/images/products/conditioners/cassette/tcl.png",
   "imageAlt": "Кондиционер TCL TQC-24HRIA",
   "powerKw": 7,
   "size": "24",
