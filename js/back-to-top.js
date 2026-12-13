@@ -1,9 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
+function initBackToTop() {
   const backToTopButton = document.querySelector("[data-back-to-top]");
   if (!(backToTopButton instanceof HTMLElement)) return;
-  if (backToTopButton.dataset.backToTopReady === "true") return;
-
-  backToTopButton.dataset.backToTopReady = "true";
 
   const showOffset = 400;
 
@@ -23,4 +20,4 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", toggleBackToTopButton, { passive: true });
   window.addEventListener("resize", toggleBackToTopButton, { passive: true });
   toggleBackToTopButton();
-});
+}

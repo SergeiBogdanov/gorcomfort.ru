@@ -53,7 +53,17 @@ function logFailedChannels(results) {
   });
 }
 
-async function deliverLead(lead) {
+async function deliverLead(lead, localMode) {
+  if (localMode) {
+    return {
+      accepted: true,
+      channels: [],
+      successfulChannels: [],
+      failedChannels: [],
+      pendingChannels: [],
+    };
+  }
+
   const emailPromise = runChannelDelivery(sendEmailNotification, "email", lead);
   const googleSheetsPromise = runChannelDelivery(
     sendGoogleSheetsNotification,

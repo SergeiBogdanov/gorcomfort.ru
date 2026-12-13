@@ -47,45 +47,9 @@ function isValidPersonName(value) {
   );
 }
 
-const bodyScrollLockKeys = new Set();
-
-function lockBodyScroll(key = "modal") {
-  if (bodyScrollLockKeys.has(key)) {
-    return;
-  }
-
-  bodyScrollLockKeys.add(key);
-
-  if (bodyScrollLockKeys.size > 1) {
-    document.body.classList.add("is-modal-open");
-    return;
-  }
-
-  document.body.classList.add("is-modal-open");
-  document.body.style.overflow = "hidden";
-}
-
-function unlockBodyScroll(key = "modal") {
-  if (!bodyScrollLockKeys.has(key)) {
-    return;
-  }
-
-  bodyScrollLockKeys.delete(key);
-
-  if (bodyScrollLockKeys.size > 0) {
-    return;
-  }
-
-  document.body.classList.remove("is-modal-open");
-  document.body.style.overflow = "";
-}
-
-function syncBodyScrollLock(key, shouldLock) {
-  if (shouldLock) {
-    lockBodyScroll(key);
-  } else {
-    unlockBodyScroll(key);
-  }
+function syncBodyScrollLock() {
+  const overlay = document.querySelector(".modal:not([hidden]), #mobileMenu.is-open");
+  document.body.classList.toggle("is-modal-open", Boolean(overlay));
 }
 
 async function submitLead(payload) {

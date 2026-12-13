@@ -1,31 +1,4 @@
-﻿function initBackToTop() {
-  const backToTopButton = document.querySelector("[data-back-to-top]");
-  if (!backToTopButton) return;
-  if (backToTopButton.dataset.backToTopReady === "true") return;
-
-  backToTopButton.dataset.backToTopReady = "true";
-
-  const SHOW_OFFSET = 400;
-
-  function toggleBackToTopButton() {
-    const shouldShow = window.scrollY > SHOW_OFFSET;
-    backToTopButton.classList.toggle("is-visible", shouldShow);
-  }
-
-  backToTopButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-
-  backToTopButton.blur();
-});
-
-  window.addEventListener("scroll", toggleBackToTopButton, { passive: true });
-  toggleBackToTopButton();
-}
-
-function initAnchorScroll() {
+﻿function initAnchorScroll() {
   const HEADER_GAP = 24;
 
   function getScrollTarget(element) {
@@ -375,12 +348,10 @@ async function initUsefulArticles() {
   const modalTitle = modal.querySelector("[data-useful-article-title]");
   const modalLead = modal.querySelector("[data-useful-article-lead]");
   const modalContent = modal.querySelector("[data-useful-article-content]");
-  const closeButtons = modal.querySelectorAll("[data-useful-article-close]");
+  const articleModal = createModal(modal, { closeSelector: "[data-useful-article-close]" });
 
   const articlePlaceholderImage = "./assets/images/articles/_defaults/article-placeholder.svg";
   let articles = [];
-  let activeArticle = null;
-  let lastFocusedElement = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -574,41 +545,6 @@ async function initUsefulArticles() {
     renderPlainArticleContent(article);
   }
 
-  function openModal(article, trigger) {
-    activeArticle = article;
-    lastFocusedElement = trigger instanceof HTMLElement ? trigger : null;
-    fillArticleModal(article);
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    lockBodyScroll("article-modal");
-
-    requestAnimationFrame(() => {
-      const closeButton = modal.querySelector(".useful-article-modal__close");
-      closeButton?.focus();
-    });
-  }
-
-  function closeModal() {
-    if (modal.hidden) {
-      return;
-    }
-
-    const activeElement = document.activeElement;
-    if (activeElement instanceof HTMLElement && modal.contains(activeElement)) {
-      activeElement.blur();
-    }
-
-    activeArticle = null;
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-
-    unlockBodyScroll("article-modal");
-
-    if (lastFocusedElement instanceof HTMLElement && lastFocusedElement.isConnected) {
-      lastFocusedElement.focus();
-    }
-  }
-
   grid.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target.closest("[data-useful-article-open]") : null;
     if (!(target instanceof HTMLElement)) {
@@ -625,17 +561,8 @@ async function initUsefulArticles() {
       return;
     }
 
-    openModal(article, target);
-  });
-
-  closeButtons.forEach((button) => {
-    button.addEventListener("click", closeModal);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
+    fillArticleModal(article);
+    articleModal.open(target);
   });
 
   try {
@@ -709,23 +636,23 @@ async function initShopCatalog() {
   const productModalImage = productModal?.querySelector("[data-product-modal-image]");
   const productModalTitle = productModal?.querySelector("[data-product-modal-title]");
   const productModalPrice = productModal?.querySelector("[data-product-modal-price]");
+  const productModalAvailability = productModal?.querySelector("[data-product-modal-availability]");
   const productModalDescription = productModal?.querySelector("[data-product-modal-description]");
   const productModalSpecs = productModal?.querySelector("[data-product-modal-specs]");
+  const productModalTabs = Array.from(productModal?.querySelectorAll('[role="tab"]') || []);
+  const productModalPanels = Array.from(productModal?.querySelectorAll('[role="tabpanel"]') || []);
   const productModalRequestButton = productModal?.querySelector("[data-product-modal-request]");
-  const productModalCloseButtons = productModal?.querySelectorAll("[data-product-modal-close]") || [];
-  const requestModal = document.querySelector("[data-request-modal]");
-  const requestModalTrigger = document.querySelector("[data-open-request-modal]");
-  const requestNameInput = requestModal?.querySelector('input[name="name"]');
-  const requestServiceSelect = requestModal?.querySelector('select[name="service"]');
-  const requestMessageInput = requestModal?.querySelector('textarea[name="message"]');
-  const requestCounter = requestModal?.querySelector("[data-message-counter]");
+  const productModalCloseButton = productModal?.querySelector("button[data-product-modal-close]");
+  const productDialog = productModal && createModal(productModal, {
+    closeSelector: "[data-product-modal-close]",
+  });
 
   const compressorLabels = {
     inverter: "Инверторный",
     onoff: "Неинверторный",
     on_off: "Неинверторный",
   };
-  const PRODUCTS_PER_PAGE = 9;
+  const PRODUCTS_PER_PAGE = 12;
   const productPlaceholderImage = "./assets/images/products/_defaults/conditioner-default.jpg";
   const powerFilters = [
     {
@@ -830,7 +757,6 @@ async function initShopCatalog() {
   let currentCatalogItems = [];
   let visibleCount = PRODUCTS_PER_PAGE;
   let activeProduct = null;
-  let lastFocusedElement = null;
   let appliedSearchQuery = "";
 
   function formatPrice(price, currency = "RUB") {
@@ -972,8 +898,8 @@ async function initShopCatalog() {
             loading="lazy"
             decoding="async"
           />
-          ${availabilityBadge}
         </div>
+        ${availabilityBadge}
         <div class="product-card__body">
           <div class="product-card__header">
             <div>
@@ -985,7 +911,7 @@ async function initShopCatalog() {
             <p class="product-card__price">${escapeHtml(formatPrice(product.price, product.currency || "RUB"))}</p>
           </div>
           <div class="grid grid--2 grid--gap-card product-card__actions">
-            <button class="button button--white button--full product-card__button" type="button" data-product-details>
+            <button class="button button--blue button--full product-card__button" type="button" data-product-details>
               Подробнее
             </button>
             <div class="product-card__quote" data-product-quote>
@@ -1170,50 +1096,6 @@ async function initShopCatalog() {
     applyFilters();
   }
 
-  function updateRequestMessage(title) {
-    if (!(requestMessageInput instanceof HTMLTextAreaElement)) return;
-
-    const nextMessage = `Интересует кондиционер ${title}. Прошу уточнить наличие, стоимость и условия монтажа.`;
-    requestMessageInput.value = nextMessage;
-
-    if (requestCounter instanceof HTMLElement) {
-      const maxLength = Number(requestMessageInput.getAttribute("maxlength")) || 500;
-      requestCounter.textContent = `${nextMessage.length} из ${maxLength} символов`;
-    }
-  }
-
-  function openRequestModalForProduct(title) {
-    const shouldTriggerExistingModal =
-      requestModalTrigger instanceof HTMLElement &&
-      requestModal instanceof HTMLElement &&
-      requestModal.hidden;
-
-    if (shouldTriggerExistingModal) {
-      requestModalTrigger.click();
-    }
-
-    if (requestServiceSelect instanceof HTMLSelectElement) {
-      const matchingOption = Array.from(requestServiceSelect.options).find((option) => option.value === "Подбор, покупка и монтаж");
-      if (matchingOption) {
-        requestServiceSelect.value = matchingOption.value;
-      }
-    }
-
-    updateRequestMessage(title);
-
-    if (requestModal instanceof HTMLElement && !shouldTriggerExistingModal) {
-      requestModal.hidden = false;
-      requestModal.setAttribute("aria-hidden", "false");
-      lockBodyScroll("request-modal");
-
-      requestAnimationFrame(() => {
-        if (requestNameInput instanceof HTMLInputElement) {
-          requestNameInput.focus();
-        }
-      });
-    }
-  }
-
   function fillProductModal(product) {
     if (!(productModal instanceof HTMLElement)) return;
     if (!(productModalImage instanceof HTMLImageElement)) return;
@@ -1226,6 +1108,9 @@ async function initShopCatalog() {
     productModalImage.alt = product.imageAlt || product.title || "Кондиционер";
     productModalTitle.textContent = product.title || "Карточка кондиционера";
     productModalPrice.textContent = formatPrice(product.price, product.currency || "RUB");
+    if (productModalAvailability instanceof HTMLElement) {
+      productModalAvailability.hidden = product.isAvailable !== false;
+    }
     productModalDescription.textContent = product.description || "";
     productModalSpecs.innerHTML = "";
 
@@ -1236,33 +1121,32 @@ async function initShopCatalog() {
     });
   }
 
-  function openProductModal(product, trigger) {
-    if (!(productModal instanceof HTMLElement)) return;
+  function selectProductModalTab(selectedTab) {
+    const panelId = selectedTab.getAttribute("aria-controls");
 
-    activeProduct = product;
-    lastFocusedElement = trigger instanceof HTMLElement ? trigger : null;
-    fillProductModal(product);
+    productModalTabs.forEach((tab) => {
+      const isSelected = tab === selectedTab;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
 
-    productModal.hidden = false;
-    productModal.setAttribute("aria-hidden", "false");
-    lockBodyScroll("product-modal");
-
-    requestAnimationFrame(() => {
-      if (productModalRequestButton instanceof HTMLButtonElement) {
-        productModalRequestButton.focus();
+    productModalPanels.forEach((panel) => {
+      panel.hidden = panel.id !== panelId;
+      if (!panel.hidden) {
+        panel.scrollTop = 0;
       }
     });
   }
 
-  function closeProductModal() {
+  function openProductModal(product, trigger) {
     if (!(productModal instanceof HTMLElement)) return;
 
-    productModal.hidden = true;
-    productModal.setAttribute("aria-hidden", "true");
-    unlockBodyScroll("product-modal");
+    activeProduct = product;
+    fillProductModal(product);
+    productDialog.open(trigger);
 
-    if (lastFocusedElement instanceof HTMLElement && lastFocusedElement.isConnected) {
-      lastFocusedElement.focus();
+    if (productModalTabs.length) {
+      selectProductModalTab(productModalTabs[0]);
     }
   }
 
@@ -1333,13 +1217,35 @@ async function initShopCatalog() {
 
   document.addEventListener("quote-cart-updated", syncProductCardCounters);
 
-  productModalCloseButtons.forEach((button) => {
-    button.addEventListener("click", closeProductModal);
+  productModalTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectProductModalTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      const nextTab = {
+        ArrowLeft: productModalTabs.at(index - 1),
+        ArrowRight: productModalTabs[(index + 1) % productModalTabs.length],
+        Home: productModalTabs[0],
+        End: productModalTabs.at(-1),
+      }[event.key];
+
+      if (!(nextTab instanceof HTMLButtonElement)) return;
+
+      event.preventDefault();
+      selectProductModalTab(nextTab);
+      nextTab.focus({ preventScroll: true });
+    });
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && productModal instanceof HTMLElement && !productModal.hidden) {
-      closeProductModal();
+    if (!productDialog?.isActive()) return;
+
+    if (event.key === "Tab" && productModalCloseButton && productModalRequestButton) {
+      const boundary = event.shiftKey ? productModalCloseButton : productModalRequestButton;
+      const nextFocus = event.shiftKey ? productModalRequestButton : productModalCloseButton;
+
+      if (document.activeElement === boundary || !productModal.contains(document.activeElement)) {
+        event.preventDefault();
+        nextFocus.focus({ preventScroll: true });
+      }
     }
   });
 
@@ -1353,11 +1259,10 @@ async function initShopCatalog() {
 
       if (!wasAdded) {
         showProductAddTooltip(productModalRequestButton, getAddProductRejectionMessage());
-        productModalRequestButton.blur();
         return;
       }
 
-      closeProductModal();
+      productDialog.close();
     });
   }
 

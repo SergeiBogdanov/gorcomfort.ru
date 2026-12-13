@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initBackToTop();
   initMenu();
   initWorksSlider();
   initFaq();
@@ -23,12 +24,8 @@ function initQuoteCartBar() {
     return;
   }
 
-  let cartModal = null;
-  let cartBar = null;
   let successToastTimeout = 0;
-  let lastFocusedTrigger = null;
   let lastAddProductRejection = "";
-  let isCartModalOpen = false;
 
   function safeParseCart(value) {
     if (!value) return [];
@@ -122,30 +119,6 @@ function initQuoteCartBar() {
     document.dispatchEvent(new CustomEvent("quote-cart-updated"));
   }
 
-  function isMobileMenuOpen() {
-    const mobileMenu = document.getElementById("mobileMenu");
-    return Boolean(mobileMenu && mobileMenu.classList.contains("is-open"));
-  }
-
-  function isRequestModalOpen() {
-    const requestModal = document.querySelector("[data-request-modal]");
-    return requestModal instanceof HTMLElement && !requestModal.hidden;
-  }
-
-  function isCouponModalOpen() {
-    const couponModal = document.querySelector("[data-coupon-modal]");
-    return couponModal instanceof HTMLElement && !couponModal.hidden;
-  }
-
-  function isProductModalOpen() {
-    const productModal = document.querySelector("[data-product-modal]");
-    return productModal instanceof HTMLElement && !productModal.hidden;
-  }
-
-  function syncCartBodyScrollLock() {
-    syncBodyScrollLock("quote-cart-modal", isCartModalOpen);
-  }
-
   function getSuccessToast() {
     let toast = document.querySelector("[data-quote-cart-toast]");
 
@@ -230,32 +203,13 @@ function initQuoteCartBar() {
       dispatchCartUpdated();
     });
 
-    bar.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-
-      if (target?.closest("[data-quote-cart-clear]")) {
-        setLimitWarningState(false);
-        writeCart([]);
-        renderAllCartUi();
-        dispatchCartUpdated();
-      }
-    });
-
     const openButton = bar.querySelector("[data-quote-cart-open]");
-    openButton?.addEventListener("click", () => {
-      lastFocusedTrigger = openButton;
-      openCartModal(false);
-    });
-
+    openButton?.addEventListener("click", () => openCartModal(openButton));
 
     return bar;
   }
 
-  function ensureCartModal() {
-    if (cartModal instanceof HTMLElement) {
-      return cartModal;
-    }
-
+  function createCartModal() {
     const modal = document.createElement("section");
     modal.className = "modal modal--cart quote-cart-modal";
     modal.hidden = true;
@@ -316,25 +270,6 @@ function initQuoteCartBar() {
     `;
 
     body.appendChild(modal);
-    cartModal = modal;
-
-    const closeButtons = modal.querySelectorAll("[data-quote-cart-modal-close]");
-    closeButtons.forEach((button) => {
-      button.addEventListener("click", closeCartModal);
-    });
-
-    modal.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-
-      if (target?.closest("[data-quote-cart-modal-close]")) {
-        closeCartModal();
-      }
-    });
-
-    const dialog = modal.querySelector(".quote-cart-modal__dialog");
-    dialog?.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
 
     const itemsContainer = modal.querySelector("[data-quote-cart-items]");
     itemsContainer?.addEventListener("click", (event) => {
@@ -406,7 +341,7 @@ function initQuoteCartBar() {
   }
 
   function getCartModalElements() {
-    const modal = ensureCartModal();
+    const modal = cartModal;
     return {
       modal,
       totalCount: modal.querySelector("[data-quote-cart-total-count]"),
@@ -490,8 +425,8 @@ function initQuoteCartBar() {
 
     updateCartSubmitState();
 
-    if (isCartModalOpen && count === 0) {
-      closeCartModal(false);
+    if (!modal.hidden && count === 0) {
+      cartDialog.close();
     }
 
     if (modal instanceof HTMLElement) {
@@ -506,8 +441,8 @@ function initQuoteCartBar() {
     const cart = readCart();
     const itemsCount = getItemsCount(cart);
 
-    bar.hidden = itemsCount === 0 || isCartModalOpen;
-    body.classList.toggle("has-quote-cart-bar", itemsCount > 0 && !isCartModalOpen);
+    bar.hidden = itemsCount === 0 || !cartModal.hidden;
+    body.classList.toggle("has-quote-cart-bar", !bar.hidden);
 
     if (countElement instanceof HTMLElement) {
       countElement.textContent = String(itemsCount);
@@ -524,8 +459,7 @@ function initQuoteCartBar() {
   }
 
   function hideCartLimitTooltips(exceptTooltip = null) {
-    const modal = ensureCartModal();
-    modal.querySelectorAll("[data-quote-cart-limit-tooltip]").forEach((tooltip) => {
+    cartModal.querySelectorAll("[data-quote-cart-limit-tooltip]").forEach((tooltip) => {
       if (!(tooltip instanceof HTMLElement) || tooltip === exceptTooltip) return;
 
       window.clearTimeout(Number(tooltip.dataset.hideTimeout) || 0);
@@ -604,65 +538,21 @@ function initQuoteCartBar() {
     return true;
   }
 
-  function canRestoreFocus(element) {
-    return (
-      element instanceof HTMLElement &&
-      element.isConnected &&
-      !element.hasAttribute("disabled") &&
-      element.offsetParent !== null
-    );
-  }
-
-  function openCartModal(shouldFocusSubmit) {
-    const modal = ensureCartModal();
-    const { nameInput, submitButton } = getCartModalElements();
-
-    if (getItemsCount(readCart()) === 0) {
-      return;
+  function getCartFocusTarget() {
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      const footer = cartModal.querySelector(".quote-cart-modal__footer");
+      footer?.scrollIntoView({ block: "end", behavior: "smooth" });
+      return null;
     }
 
-    isCartModalOpen = true;
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
+    const { nameInput } = getCartModalElements();
+    return nameInput && !nameInput.value.trim() ? nameInput : null;
+  }
+
+  function openCartModal(trigger) {
+    if (getItemsCount(readCart()) === 0) return;
+    cartDialog.open(trigger);
     renderAllCartUi();
-    syncCartBodyScrollLock();
-
-    requestAnimationFrame(() => {
-      const footer = modal.querySelector(".quote-cart-modal__footer");
-      const isNarrowScreen = window.matchMedia("(max-width: 640px)").matches;
-
-      if (isNarrowScreen && footer instanceof HTMLElement) {
-        footer.scrollIntoView({ block: "end", behavior: "smooth" });
-      }
-
-      if (shouldFocusSubmit && submitButton instanceof HTMLButtonElement) {
-        submitButton.focus();
-      } else if (!isNarrowScreen && nameInput instanceof HTMLInputElement && !nameInput.value.trim()) {
-        nameInput.focus();
-      } else if (!isNarrowScreen) {
-        const firstInteractive = modal.querySelector("button, input");
-        firstInteractive?.focus();
-      }
-    });
-  }
-
-  function closeCartModal(restoreFocus = true) {
-    const modal = ensureCartModal();
-    const activeElement = document.activeElement;
-
-    if (activeElement instanceof HTMLElement && modal.contains(activeElement)) {
-      activeElement.blur();
-    }
-
-    isCartModalOpen = false;
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    renderCartBar();
-    syncCartBodyScrollLock();
-
-    if (restoreFocus && canRestoreFocus(lastFocusedTrigger)) {
-      lastFocusedTrigger.focus();
-    }
   }
 
   function getCartLeadSignature(payload) {
@@ -820,7 +710,7 @@ function initQuoteCartBar() {
       setFormFeedback(feedback, "", "");
       submitButton.dataset.loading = "false";
       setButtonLoadingState(submitButton, false, "Отправить заявку", "Отправляем...");
-      closeCartModal(false);
+      cartDialog.close();
       renderAllCartUi();
       dispatchCartUpdated();
       showSuccessToast();
@@ -838,10 +728,11 @@ function initQuoteCartBar() {
     }
   }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isCartModalOpen) {
-      closeCartModal();
-    }
+  const cartModal = createCartModal();
+  const cartDialog = createModal(cartModal, {
+    closeSelector: "[data-quote-cart-modal-close]",
+    initialFocus: getCartFocusTarget,
+    onClose: renderCartBar,
   });
 
   window.quoteCartApi = {
@@ -931,7 +822,7 @@ function initQuoteCartBar() {
       return getItemsCount(readCart());
     },
     open() {
-      openCartModal(false);
+      openCartModal();
     },
     getItems() {
       return readCart();
@@ -948,7 +839,5 @@ function initQuoteCartBar() {
     }
   });
 
-  ensureCartBar();
-  ensureCartModal();
   renderAllCartUi();
 }

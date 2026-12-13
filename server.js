@@ -8,6 +8,7 @@ const { handleLeadRequest } = require("./server/lead-handler");
 
 loadEnvFile(path.join(__dirname, ".env"));
 
+const localMode = process.argv.includes("--local");
 const rootDir = __dirname;
 const publicFiles = new Map([
   ["/", "index.html"],
@@ -161,7 +162,7 @@ const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://localhost");
 
   if (request.method === "POST" && url.pathname === "/api/leads") {
-    await handleLeadRequest(request, response);
+    await handleLeadRequest(request, response, localMode);
     return;
   }
 
@@ -186,6 +187,6 @@ const server = http.createServer(async (request, response) => {
 
 const port = Number(process.env.PORT) || 3000;
 
-server.listen(port, () => {
+server.listen(port, localMode ? "127.0.0.1" : undefined, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });

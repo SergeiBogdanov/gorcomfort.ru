@@ -1,0 +1,968 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Городской комфорт | Кондиционеры под ключ в Нижнем Новгороде и области</title>
+  <meta
+    name="description"
+    content="Продажа, подбор, монтаж, обслуживание и ремонт кондиционеров в Нижнем Новгороде и Нижегородской области. Установка кондиционеров в квартирах, домах, офисах и магазинах. Ежедневный выезд с {{opensLabel}} до {{closesLabel}}."
+  />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0B5ED7" />
+  <link rel="icon" type="image/png" href="./assets/images/brand/favicon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Городской комфорт | Кондиционеры под ключ в Нижнем Новгороде и области" />
+  <meta
+    property="og:description"
+    content="Подбор, продажа, монтаж, обслуживание и ремонт кондиционеров в Нижнем Новгороде и области для квартир, домов и коммерческих помещений."
+  />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": {{companyNameJson}},
+    "description": "Подбор, продажа, монтаж, обслуживание и ремонт кондиционеров в Нижнем Новгороде и Нижегородской области для квартир, домов, офисов и коммерческих помещений.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": {{regionJson}} },
+      { "@type": "City", "name": {{cityJson}} }
+    ],
+    "telephone": {{phonesJson}},
+    "email": {{emailJson}},
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": {{cityJson}},
+        "streetAddress": {{officeStreetJson}},
+        "addressCountry": "RU"
+      },
+      {
+        "@type": "PostalAddress",
+        "addressLocality": {{cityJson}},
+        "streetAddress": {{warehouseStreetJson}},
+        "addressCountry": "RU"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": {{opensJson}},
+        "closes": {{closesJson}}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+
+<body>
+{{header}}
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__media">
+          <div class="hero__image-wrap">
+            <img
+              class="hero__image"
+              src="./assets/images/site/heroes/main.jpg"
+              alt="Монтаж кондиционера в современном интерьере"
+            />
+          </div>
+
+          <div class="hero__badge hero__badge--experience">
+            <span class="hero__badge-number">20+</span>
+            <span class="hero__badge-text">лет опыта</span>
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <div class="section-head section-head--hero">
+            <p class="section-head__eyebrow">Нижний Новгород и область</p>
+
+          <h1 class="section-head__title">
+            Кондиционеры под ключ
+            <span>для квартиры, дома и бизнеса</span>
+          </h1>
+
+          <p class="section-head__text">
+            Подбираем и устанавливаем кондиционеры под ключ в квартирах, частных домах,
+            офисах и магазинах Нижнего Новгорода и области. Выполняем монтаж, обслуживание
+            и ремонт, помогаем выбрать оборудование под площадь помещения, задачи и бюджет.
+          </p>
+
+          </div>
+          <div class="hero__actions">
+            <button class="button button--orange button--full" type="button" data-open-request-modal>
+              Получить консультацию
+            </button>
+            <a class="button button--white button--full" href="./shop.html">
+              Перейти в магазин
+            </a>
+          </div>
+
+          <ul class="hero__features" aria-label="Преимущества">
+            <li class="hero__feature">
+              <span class="hero__feature-value">10 мин</span>
+              <span class="hero__feature-label">на подбор</span>
+            </li>
+            <li class="hero__feature">
+              <span class="hero__feature-value">1 год</span>
+              <span class="hero__feature-label">гарантия на монтаж</span>
+            </li>
+            <li class="hero__feature">
+              <span class="hero__feature-value">{{opensLabel}}–{{closesLabel}}</span>
+              <span class="hero__feature-label">ежедневный выезд</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-links" aria-labelledby="quickLinksTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Основные разделы</p>
+          <h2 class="section-head__title" id="quickLinksTitle">Всё для подбора, монтажа и обслуживания кондиционеров</h2>
+          <p class="section-head__text">
+            Перейдите в нужный раздел: выберите кондиционер, посмотрите стоимость работ или изучите полезные материалы по установке и эксплуатации.
+          </p>
+        </div>
+
+        <div class="quick-links__grid">
+          <article class="quick-link-card quick-link-card--shop">
+            <img
+              class="quick-link-card__image"
+              src="./assets/images/site/quick-links/shop.jpg"
+              alt="Подбор кондиционера в магазине"
+            />
+            <div class="quick-link-card__overlay"></div>
+            <div class="quick-link-card__content">
+              <h3 class="quick-link-card__title">Магазин</h3>
+              <p class="quick-link-card__text">Каталог кондиционеров, подбор под помещение и удобный переход к покупке.</p>
+              <a class="quick-link-card__link" href="./shop.html">Перейти</a>
+            </div>
+          </article>
+
+          <article class="quick-link-card quick-link-card--services">
+            <img
+              class="quick-link-card__image"
+              src="./assets/images/site/quick-links/services.jpg"
+              alt="Монтаж и услуги по кондиционерам"
+            />
+            <div class="quick-link-card__overlay"></div>
+            <div class="quick-link-card__content">
+              <h3 class="quick-link-card__title">Услуги</h3>
+              <p class="quick-link-card__text">Услуги и цены с подробным описанием монтажа и обслуживания.</p>
+              <a class="quick-link-card__link" href="./services.html">Перейти</a>
+            </div>
+          </article>
+
+          <article class="quick-link-card quick-link-card--articles">
+            <img
+              class="quick-link-card__image"
+              src="./assets/images/site/quick-links/articles.jpg"
+              alt="Полезные материалы по кондиционерам"
+            />
+            <div class="quick-link-card__overlay"></div>
+            <div class="quick-link-card__content">
+              <h3 class="quick-link-card__title">Полезное</h3>
+              <p class="quick-link-card__text">Онлайн-расчет мощности кондиционера под помещение и быстрый переход к подбору.</p>
+              <a class="quick-link-card__link" href="./useful.html#usefulCalculator">Перейти</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-prices" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Услуги и цены</p>
+          <h2 class="section-head__title">Продажа, монтаж, обслуживание и ремонт кондиционеров</h2>
+          <p class="section-head__text">
+            Помогаем подобрать кондиционер под квартиру, дом, офис или магазин, выполняем
+            установку, сезонное обслуживание и ремонт. На отдельной странице можно посмотреть
+            все услуги и ориентировочные цены.
+          </p>
+        </div>
+
+        <div class="services-prices__grid">
+          <article class="services-tile services-tile--outlined">
+            <div class="services-tile__content">
+              <span class="services-tile__number">01</span>
+              <h3 class="services-tile__title">Подбор и продажа</h3>
+              <p class="services-tile__text">
+                Подберём кондиционер по площади помещения, уровню нагрузки, бюджету и задачам объекта.
+              </p>
+            </div>
+          </article>
+
+          <article class="services-tile services-tile--image">
+            <img
+              class="services-tile__image"
+              src="./assets/images/site/services/installation.jpg"
+              alt="Монтаж кондиционера"
+            />
+          </article>
+
+          <article class="services-tile services-tile--outlined">
+            <div class="services-tile__content">
+              <span class="services-tile__number">03</span>
+              <h3 class="services-tile__title">Обслуживание и ремонт</h3>
+              <p class="services-tile__text">
+                Проводим чистку, диагностику, профилактику и ремонт кондиционеров с восстановлением нормальной работы оборудования.
+              </p>
+            </div>
+          </article>
+
+          <article class="services-tile services-tile--image">
+            <img
+              class="services-tile__image"
+              src="./assets/images/site/services/selection.jpg"
+              alt="Подбор и продажа кондиционеров"
+            />
+          </article>
+
+          <article class="services-tile services-tile--accent">
+            <div class="services-tile__content">
+              <span class="services-tile__number">02</span>
+              <h3 class="services-tile__title">Монтаж</h3>
+              <p class="services-tile__text">
+                Выполняем аккуратный монтаж кондиционеров, подключение, запуск и проверку работы системы.
+              </p>
+            </div>
+          </article>
+
+          <article class="services-tile services-tile--image">
+            <img
+              class="services-tile__image"
+              src="./assets/images/site/services/maintenance.jpg"
+              alt="Обслуживание и ремонт кондиционеров"
+            />
+          </article>
+        </div>
+
+        <div class="services-prices__bottom">
+          <div class="services-prices__bottom-text">
+            <h3 class="services-prices__bottom-title">Нужен полный список услуг и цен?</h3>
+            <p class="services-prices__bottom-desc">
+              На отдельной странице собран полный перечень услуг, ориентировочные цены, описание работ
+              и онлайн-расчет, который помогает понять, какая мощность кондиционера подойдет под ваше помещение.
+            </p>
+          </div>
+
+          <div class="services-prices__actions">
+            <a class="button button--orange" href="./services.html">
+              Смотреть все услуги и цены
+            </a>
+            <div class="services-prices__secondary-actions">
+              <button class="button button--white" type="button" data-open-request-modal>
+                Запросить расчёт
+              </button>
+              <span class="services-prices__actions-or" aria-hidden="true">или</span>
+              <a class="button button--white" href="./useful.html#usefulCalculator">
+                Рассчитать онлайн
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trusted" id="trusted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Нам доверяют</p>
+          <h2 class="section-head__title">Работаем с квартирами, домами, офисами и коммерческими помещениями</h2>
+          <p class="section-head__text">
+            Выполняем подбор, монтаж, обслуживание и ремонт кондиционеров для частных и коммерческих объектов
+            в Нижнем Новгороде и Нижегородской области.
+          </p>
+        </div>
+
+        <div class="trusted__collage">
+          <article class="trusted-card trusted-card--logo trusted-card--wide">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-1.png"
+                alt="Логотип клиента 1"
+              />
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--logo trusted-card--tall">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-2.png"
+                alt="Логотип клиента 2"
+              />
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--text trusted-card--accent">
+            <div class="trusted-card__content">
+              <span class="trusted-card__number">20+</span>
+              <h3 class="trusted-card__title">лет опыта в подборе, монтаже и обслуживании климатической техники</h3>
+              <p class="trusted-card__text">
+                Работаем на частных и коммерческих объектах: квартиры, дома, офисы, магазины и другие помещения.
+              </p>
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--logo">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-3.png"
+                alt="Логотип клиента 3"
+              />
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--logo">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-4.png"
+                alt="Логотип клиента 4"
+              />
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--logo trusted-card--wide">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-5.png"
+                alt="Логотип клиента 5"
+              />
+            </div>
+          </article>
+
+          <article class="trusted-card trusted-card--logo">
+            <div class="trusted-card__logo-box">
+              <img
+                class="trusted-card__logo-image"
+                src="./assets/images/site/partners/trusted-logo-6.png"
+                alt="Логотип клиента 6"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Наши работы</p>
+          <h2 class="section-head__title">Реальные фото монтажа кондиционеров на наших объектах</h2>
+          <p class="section-head__text">
+            Ниже собраны реальные фотографии наших работ: установка кондиционеров в квартирах, частных домах,
+            офисах и коммерческих помещениях в Нижнем Новгороде и области.
+          </p>
+        </div>
+
+        <div class="works-slider" data-works-slider>
+          <div class="works-slider__stage">
+            <article class="works-slide works-slide--side works-slide--prev" aria-hidden="true">
+              <div class="media media--works-side works-slide__image-wrap">
+                <img
+                  class="media__image works-slide__image"
+                  src="./assets/images/site/portfolio/work-10.jpg"
+                  alt="Предыдущее фото работы"
+                />
+              </div>
+            </article>
+
+            <article class="works-slide works-slide--main">
+              <div class="media media--works-main works-slide__image-wrap">
+                <img
+                  class="media__image works-slide__image"
+                  src="./assets/images/site/portfolio/work-1.jpg"
+                  alt="Аккуратный монтаж в жилой комнате"
+                />
+              </div>
+            </article>
+
+            <article class="works-slide works-slide--side works-slide--next" aria-hidden="true">
+              <div class="media media--works-side works-slide__image-wrap">
+                <img
+                  class="media__image works-slide__image"
+                  src="./assets/images/site/portfolio/work-2.jpg"
+                  alt="Следующее фото работы"
+                />
+              </div>
+            </article>
+          </div>
+
+          <div class="works-slider__nav" aria-label="Навигация по слайдам">
+            <button
+              class="works-slider__nav-dot works-slider__nav-dot--prev"
+              type="button"
+              aria-label="Переключиться на предыдущую работу"
+              data-works-dot="prev"
+            ></button>
+
+            <button
+              class="works-slider__nav-dot works-slider__nav-dot--current is-active"
+              type="button"
+              aria-label="Текущая работа"
+              aria-current="true"
+              data-works-dot="current"
+            ></button>
+
+            <button
+              class="works-slider__nav-dot works-slider__nav-dot--next"
+              type="button"
+              aria-label="Переключиться на следующую работу"
+              data-works-dot="next"
+            ></button>
+          </div>
+
+          <div class="works-slider__bottom">
+            <div class="works-slider__caption">
+              <p class="works-slider__caption-text">Аккуратный монтаж в жилой комнате</p>
+            </div>
+
+            <div class="works-slider__controls">
+              <button
+                class="works-slider__arrow works-slider__arrow--prev"
+                type="button"
+                aria-label="Предыдущая работа"
+                data-works-prev
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14.5 6.5L9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+
+              <button
+                class="works-slider__arrow works-slider__arrow--next"
+                type="button"
+                aria-label="Следующая работа"
+                data-works-next
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="works-slider__data" hidden>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-1.jpg"
+              data-title="Монтаж кондиционера в гостевой комнате c отделкой"
+              data-alt="Аккуратный монтаж кондиционера в гостевой комнате c отделкой"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-2.jpg"
+              data-title="Установка кондиционера в офисе"
+              data-alt="Установка кондиционера в офисе"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-3.jpg"
+              data-title="Обслуживание кассетного кондиционера"
+              data-alt="Обслуживание кассетного кондиционера"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-4.jpg"
+              data-title="Аккуратный монтаж в светлом интерьере"
+              data-alt="Аккуратный монтаж кондиционера в светлом интерьере"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-5.jpg"
+              data-title="Установка настенного внутреннего блока"
+              data-alt="Установка настенного внутреннего блока кондиционера"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-6.jpg"
+              data-title="Чистка и обслуживание кассетного кондиционера"
+              data-alt="Чистка и обслуживание кассетного кондиционера"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-7.jpg"
+              data-title="Монтаж наружного блока на металлокаркасе"
+              data-alt="Монтаж наружного блока кондиционера на металлокаркасе"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-8.jpg"
+              data-title="Установка кондиционера над дверным проёмом"
+              data-alt="Установка кондиционера над дверным проёмом"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-9.jpg"
+              data-title="Монтаж системы вентиляции в частном доме"
+              data-alt="Монтаж системы вентиляции в частном доме"
+            ></div>
+            <div
+              class="works-slider__item"
+              data-image="./assets/images/site/portfolio/work-10.jpg"
+              data-title="Монтаж кондиционера в спальной комнате"
+              data-alt="Монтаж кондиционера в спальной комнате"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">FAQ</p>
+          <h2 class="section-head__title">Частые вопросы по подбору, монтажу и обслуживанию</h2>
+          <p class="section-head__text">
+            Ответили на частые вопросы по подбору кондиционера, стоимости монтажа,
+            обслуживанию, ремонту и выезду по Нижнему Новгороду и области.
+          </p>
+        </div>
+
+        <div class="faq__list" data-faq>
+          <article class="faq-item is-open">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="true"
+            >
+              <span>Сколько времени занимает монтаж кондиционера?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer">
+              <p>
+                Чаще всего монтаж бытового кондиционера занимает 2–4 часа. Точное
+                время зависит от типа помещения, длины трассы, сложности доступа,
+                материала стен и особенностей конкретного объекта.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Что лучше выбрать: инверторный или обычный кондиционер?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Если нужен более тихий, экономичный и комфортный вариант для
+                постоянного использования, чаще выбирают инверторный кондиционер.
+                Обычный кондиционер стоит дешевле, но работает более резко:
+                включается, охлаждает и отключается. Выбор зависит от бюджета,
+                режима использования и требований к комфорту.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Есть ли гарантия на монтаж кондиционера?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Да, на монтаж действует гарантия 1 год. Если в этот период
+                обнаружатся проблемы, связанные именно с выполненными монтажными
+                работами, мы разберёмся в ситуации и устраним их. По самому
+                оборудованию условия гарантии зависят от производителя и модели.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Можно ли сначала получить помощь с подбором, а потом уже оформить заказ?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Да, конечно. Сначала поможем подобрать подходящую модель под площадь,
+                задачи, бюджет и особенности помещения, а уже потом обсудим покупку
+                и установку.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Вы работаете только по Нижнему Новгороду или по области тоже?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Работаем по Нижнему Новгороду и по Нижегородской области. По выезду
+                в конкретный населённый пункт лучше уточнять отдельно, чтобы сразу
+                назвать удобное время и условия.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Нужно ли обслуживать кондиционер, если он вроде работает нормально?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Да, обслуживание все равно нужно. Даже если кондиционер включается и
+                охлаждает, внутри может накапливаться пыль, загрязнения и снижаться
+                эффективность работы. Регулярная профилактика помогает избежать
+                поломок и продлить срок службы.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Вы делаете только монтаж или ремонт тоже?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Выполняем не только монтаж, но и обслуживание, диагностику и ремонт.
+                Если техника работает неправильно, можно сначала описать проблему,
+                и мы подскажем, с чего лучше начать.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Какие работы, кроме монтажа кондиционеров, вы выполняете?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Помимо кондиционеров, мы также занимаемся тепловым оборудованием и монтажом систем вентиляции. Если хотите узнать подробнее по видам работ,
+                стоимости и возможности выезда на ваш объект, лучше свяжитесь с нами по
+                телефону или оставьте заявку.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Можно ли установить кондиционер в квартире с готовым ремонтом?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Да, в большинстве случаев это возможно. Способ монтажа подбирается
+                так, чтобы сделать работу максимально аккуратно и заранее обсудить,
+                как лучше провести трассу и где разместить блоки.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Как понять, какой кондиционер подойдет именно мне?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Для подбора обычно учитываются площадь помещения, высота потолков,
+                солнечная сторона, количество техники, назначение комнаты и режим
+                использования. Поэтому лучше не брать модель наугад, а сначала
+                проконсультироваться.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button
+              class="faq-item__question"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>Можно ли оставить заявку, если я пока просто хочу узнать стоимость?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__answer" hidden>
+              <p>
+                Да. Можно оставить заявку просто для консультации и предварительного
+                расчёта. Это удобно, если вы пока сравниваете варианты и хотите
+                понять порядок стоимости.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <div class="container">
+        <div class="contacts__grid">
+          <div class="contacts__content">
+            <div class="section-head">
+              <p class="section-head__eyebrow">Контакты</p>
+            <h2 class="section-head__title">Оставьте заявку или свяжитесь с нами напрямую</h2>
+            <p class="section-head__text">
+              Позвоните, напишите в мессенджер или оставьте заявку на сайте. Подскажем по подбору
+              кондиционера, сориентируем по стоимости монтажа, обслуживанию и ремонту в Нижнем Новгороде и области.
+            </p>
+
+            </div>
+            <div class="contacts__list">
+              <div class="contacts-item contacts-item--with-icon">
+                <div class="contacts-item__icon" aria-hidden="true">☎️</div>
+                <div class="contacts-item__body">
+                  <span class="contacts-item__label">Телефоны</span>
+                  <div class="contacts-item__phones">
+                    <div class="contacts-item__phone-row">
+                      <span class="contacts-item__phone-type">Основной:</span>
+                      <a class="contacts-item__value" href="tel:{{primaryPhone}}">
+                        {{primaryPhoneLabel}}
+                      </a>
+                    </div>
+                    <div class="contacts-item__phone-row">
+                      <span class="contacts-item__phone-type">Дополнительный:</span>
+                      <a class="contacts-item__value" href="tel:{{secondaryPhone}}">
+                        {{secondaryPhoneLabel}}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contacts-item contacts-item--with-icon">
+                <div class="contacts-item__icon" aria-hidden="true">📍</div>
+                <div class="contacts-item__body">
+                  <span class="contacts-item__label">Адрес офиса</span>
+                  <a
+                    class="contacts-item__value"
+                    href="{{officeMapUrl}}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{city}}, {{officeStreet}}
+                  </a>
+                </div>
+              </div>
+
+              <div class="contacts-item contacts-item--with-icon">
+                <div class="contacts-item__icon" aria-hidden="true">🏬</div>
+                <div class="contacts-item__body">
+                  <span class="contacts-item__label">Адрес склада</span>
+                  <a
+                    class="contacts-item__value"
+                    href="{{warehouseMapUrl}}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{city}}, {{warehouseStreet}}
+                  </a>
+                </div>
+              </div>
+
+              <div class="contacts-item contacts-item--with-icon">
+                <div class="contacts-item__icon" aria-hidden="true">🕘</div>
+                <div class="contacts-item__body">
+                  <span class="contacts-item__label">Режим работы</span>
+                  <span class="contacts-item__value">Ежедневно, {{opensLabel}}–{{closesLabel}}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contacts__socials" aria-label="Мессенджеры">
+              <a
+                class="contacts__social-link"
+                href="https://wa.me/{{whatsappPhone}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Написать в WhatsApp"
+              >
+                <span class="contacts__social-icon-box" aria-hidden="true">
+                  <img
+                    class="contacts__social-icon"
+                    src="./assets/images/site/contacts/whatsapp.png"
+                    alt=""
+                  />
+                </span>
+                <span class="contacts__social-text">WhatsApp</span>
+              </a>
+
+              <a
+                class="contacts__social-link"
+                href="{{telegramUrl}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Написать в Telegram"
+              >
+                <span class="contacts__social-icon-box" aria-hidden="true">
+                  <img
+                    class="contacts__social-icon"
+                    src="./assets/images/site/contacts/telegram.png"
+                    alt=""
+                  />
+                </span>
+                <span class="contacts__social-text">Telegram</span>
+              </a>
+
+              <a
+                class="contacts__social-link"
+                href="viber://chat?number={{viberPhone}}"
+                aria-label="Написать в Viber"
+              >
+                <span class="contacts__social-icon-box" aria-hidden="true">
+                  <img
+                    class="contacts__social-icon"
+                    src="./assets/images/site/contacts/viber.png"
+                    alt=""
+                  />
+                </span>
+                <span class="contacts__social-text">Viber</span>
+              </a>
+
+              <a
+                class="contacts__social-link"
+                href="mailto:{{email}}"
+                aria-label="Написать на почту"
+              >
+                <span class="contacts__social-icon-box" aria-hidden="true">
+                  <img
+                    class="contacts__social-icon"
+                    src="./assets/images/site/contacts/mail.png"
+                    alt=""
+                  />
+                </span>
+                <span class="contacts__social-text">Почта</span>
+              </a>
+            </div>
+
+            <div class="contacts__actions">
+              <button class="button button--orange button--full" type="button" data-open-request-modal>
+                Оставить заявку
+              </button>
+
+              <a
+                class="button button--blue button--full"
+                href="tel:{{primaryPhone}}"
+              >
+                Позвонить
+              </a>
+            </div>
+          </div>
+
+          <div class="contacts__map">
+            <div class="contacts__map-embed">
+              <div style="position:relative;overflow:hidden;">
+                <a href="https://yandex.ru/maps/47/nizhny-novgorod/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">
+                  {{city}}
+                </a>
+                <a href="{{warehouseMapFrameUrl}}" style="color:#eee;font-size:12px;position:absolute;top:14px;">
+                  {{warehouseStreet}} — Яндекс Карты
+                </a>
+                <iframe
+                  src="{{warehouseMapEmbedUrl}}"
+                  width="560"
+                  height="400"
+                  frameborder="1"
+                  allowfullscreen="true"
+                  style="position:relative;"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="contacts__map-card">
+              <span class="contacts__map-card-label">Адрес на карте</span>
+              <p class="contacts__map-card-address">{{warehouseStreet}}</p>
+              <a
+                class="contacts__map-card-link"
+                href="{{warehouseMapUrl}}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Открыть в Яндекс Картах
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{footer}}
+
+{{request}}
+{{coupon}}
+{{backToTop}}
+  <script src="./js/utils.js"></script>
+  <script src="./js/menu.js"></script>
+  <script src="./js/slider.js"></script>
+  <script src="./js/faq.js"></script>
+  <script src="./js/modal.js"></script>
+  <script src="./js/back-to-top.js"></script>
+  <script src="./js/page.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

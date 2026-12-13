@@ -1,0 +1,24 @@
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="{{logoHref}}" aria-label="{{companyName}}, {{logoDestination}}">
+            <img class="site-footer__logo-image" src="./assets/images/brand/logo.png" alt="{{companyName}}" />
+          </a>
+          <p class="site-footer__text">Подбор, продажа, монтаж, обслуживание и ремонт кондиционеров для квартир, домов, офисов и коммерческих помещений в Нижнем Новгороде и области.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Навигация в футере">
+{{footerLinks}}
+        </nav>
+        <div class="site-footer__contacts">
+          <a class="site-footer__contact-link" href="tel:{{primaryPhone}}">{{primaryPhoneLabel}}</a>
+          <a class="site-footer__contact-link" href="tel:{{secondaryPhone}}">{{secondaryPhoneLabel}}</a>
+          <a class="site-footer__contact-link" href="mailto:{{email}}">{{email}}</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">© {{companyName}}, 2026. Все права защищены.</p>
+        <p class="site-footer__meta">{{city}} и {{region}}</p>
+      </div>
+    </div>
+  </footer>

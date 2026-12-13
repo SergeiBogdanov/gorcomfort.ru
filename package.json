@@ -4,7 +4,10 @@
   "private": true,
   "description": "Static website with a lightweight local API for lead delivery.",
   "scripts": {
-    "dev": "node server.js",
+    "build": "node scripts/build-site.js",
+    "check:site": "node scripts/build-site.js --check",
+    "predev": "npm run build",
+    "dev": "node server.js --local",
     "start": "node server.js"
   },
   "engines": {

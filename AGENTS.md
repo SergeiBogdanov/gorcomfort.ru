@@ -1,6 +1,51 @@
 # Project Instructions
 
-- Do not use a browser or in-app browser to independently inspect or verify this project. If visual verification is needed, ask the user to review the page or provide a screenshot.
+## Экономия лимитов
+
+- Использовать точечный поиск по коду и читать только нужные участки файлов. Избегать повторного чтения уже изученных файлов.
+- Все проверки и тестирование выполняет Сергей. Codex не открывает браузер, включая встроенный, не запускает автоматические тесты, не эмулирует браузер, не делает скриншоты и не устанавливает инструменты для проверок. Если нужен визуальный результат, попросить Сергея посмотреть страницу или прислать скриншот.
+- При непонятной ошибке избегать многократного перебора команд наугад.
+- Отвечать кратко, без подробного пересказа выполненных действий.
+
+## Простота и поддерживаемость кода
+
+- Редактировать повторяющиеся данные в одном месте. Это касается телефонов, цен, меню, контактов и других общих данных.
+- Выносить повторяющуюся логику в общие функции. Использовать существующие компоненты, стили и механизмы сайта.
+- Оставлять уникальные особенности внутри соответствующих страниц. Избегать избыточных абстракций и усложнения архитектуры.
+- Удалять устаревший код в рамках изменяемого функционала. Давать переменным, функциям и файлам понятные имена.
+- Редактировать исходные шаблоны сайта. Итоговые HTML-файлы обновлять через сборку.
+
+## Работа с ошибками
+
+- Перед исправлением установить причину ошибки. Проследить цепочку от исходных данных до конечного результата, учитывая значения по умолчанию, переопределения и связанные обработчики.
+- Исправлять причину ошибки в месте её возникновения.
+- Различать установленные факты и предположения. Прямо сообщать, если причина неизвестна.
+
+## Границы задачи
+
+- Выполнять только поставленную задачу. Дополнительные улучшения сначала предлагать. Избегать сопутствующего рефакторинга за пределами задачи.
+- При существенной неоднозначности уточнять решение у Сергея.
+- Сохранять существующий дизайн и поведение сайта, если задача касается внутреннего устройства кода.
+- Бережно относиться к незакоммиченным изменениям. Отменять или перезаписывать изменения пользователя только по его прямой просьбе.
+
+## Дизайн и интерфейс
+
+- Перед созданием элемента найти похожий элемент на сайте. Использовать существующие цвета, шрифты, отступы, кнопки и карточки для единообразия интерфейса на всех страницах.
+- Учитывать мобильную и десктопную версии, а при изменении общего компонента — все места его использования.
+- Оценивать тексты в контексте страницы и действия посетителя.
+
+## Производительность сайта
+
+- Сохранять лёгкую архитектуру сайта. Предпочитать стандартные возможности HTML, CSS и JavaScript. Подключать новые библиотеки только при обоснованной необходимости.
+- Формировать статическое содержимое при сборке сайта. Избегать лишних сетевых запросов, обработчиков событий и вычислений.
+- Оптимизировать размеры изображений и использовать отложенную загрузку для изображений ниже первого экрана.
+- Сохранять доступность основного содержимого для поисковых систем.
+
+## Запоминание договорённостей
+
+- Когда Сергей исправляет ошибку в подходе к работе, определить, может ли она повториться.
+- Постоянные договорённости сохранять в `AGENTS.md`. Каждое правило хранить в одном месте. При изменении договорённости обновлять действующее правило, чтобы исключить противоречия.
+- Сообщать Сергею о сохранённых правилах.
 
 ## Notion Task Workflow
 
@@ -34,12 +79,12 @@ These instructions describe how Codex should work with the Gorcomfort.ru Notion 
 
 ### Completing Tasks
 
-- After a task is implemented and locally verified as far as possible, update its `Status` to `Testing`.
+- After implementing a task, update its `Status` to `Testing`.
 - When moving a task to `Testing`, add a short testing note inside the card: briefly describe what the user should pay attention to while testing.
 - Keep the testing note concise. Do not write a detailed report unless the user asks for one.
 - Do not move tasks from `Testing` to the Done status; the user handles that.
 - Do not move tasks from `Backlog` to `Doing`; the user handles that.
-- In the final response, summarize what was done, what was checked, which Notion card was moved to `Testing`, and mention that a short testing note was added.
+- In the final response, briefly summarize what was done, identify the Notion card moved to `Testing`, and mention the short testing note.
 
 ### Adding Tasks
 
@@ -50,14 +95,3 @@ These instructions describe how Codex should work with the Gorcomfort.ru Notion 
   - A useful description inside the card explaining what should be changed, where relevant, and any acceptance criteria or context.
 - Keep task descriptions practical and implementation-oriented.
 
-### Verification
-
-- Do not use a browser or in-app browser to inspect or verify the project independently.
-- Use local code inspection and available non-browser checks.
-- If visual verification is needed, ask the user to review the page or provide a screenshot.
-
-### Git And Existing Changes
-
-- Be careful with dirty working trees.
-- Do not revert or overwrite existing user changes unless the user explicitly asks.
-- Keep edits scoped to the current Notion task.

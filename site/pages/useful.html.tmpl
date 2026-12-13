@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Полезное | Городской комфорт</title>
+  <meta name="description" content="Онлайн-расчет мощности кондиционера под помещение и быстрый переход к подбору оборудования." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0B5ED7" />
+  <link rel="icon" type="image/png" href="./assets/images/brand/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Полезное | Городской комфорт" />
+  <meta property="og:description" content="Онлайн-расчет мощности кондиционера под помещение и быстрый переход к подбору оборудования." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+{{header}}
+
+  <main>
+    <section class="page-hero page-hero--articles">
+      <div class="container grid grid--page-hero page-hero__grid">
+        <div class="page-hero__media">
+          <div class="media media--hero page-hero__image-wrap">
+            <img class="media__image page-hero__image" src="./assets/images/site/quick-links/articles.jpg" alt="Полезные материалы о кондиционерах" />
+          </div>
+        </div>
+        <div class="page-hero__content">
+          <div class="section-head section-head--hero">
+            <p class="section-head__eyebrow">Нижний Новгород и область</p>
+            <h1 class="section-head__title">
+              Онлайн-расчет кондиционера
+              <span>подбор мощности под ваше помещение</span>
+            </h1>
+            <p class="section-head__text">Укажите параметры помещения, и калькулятор подскажет ориентировочную мощность кондиционера. Итоговый подбор уточним после консультации и осмотра объекта.</p>
+          </div>
+          <div class="grid grid--2 grid--gap-sm page-hero__actions">
+            <a class="button button--orange button--full" href="./shop.html">Перейти в магазин</a>
+            <a class="button button--white button--full" href="#usefulCalculator">Онлайн-расчет</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-calculator" id="usefulCalculator">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Онлайн-расчет</p>
+          <h2 class="section-head__title">Рассчитайте, какой кондиционер подойдет вашему помещению</h2>
+          <p class="section-head__text">
+            Укажите основные параметры комнаты. Мы покажем ориентировочное тепловыделение, рекомендуемую холодопроизводительность и типоразмер кондиционера, от которого можно отталкиваться при подборе.
+          </p>
+        </div>
+
+        <div class="ac-calculator__layout">
+          <form class="ac-calculator__form" data-ac-calculator novalidate>
+            <div class="grid grid--form grid--gap-md ac-calculator__grid">
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Площадь помещения, м²</span>
+                <input class="form-input ac-calculator__input" type="number" name="area" min="5" max="1000" step="0.1" placeholder="Например, 24" required />
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Высота потолка, м</span>
+                <input class="form-input ac-calculator__input" type="number" name="height" min="2.2" max="6" step="0.1" value="2.7" required />
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Солнечная сторона</span>
+                <select class="form-input form-select ac-calculator__input ac-calculator__select" name="sunlight" required>
+                  <option value="" disabled>Выберите вариант</option>
+                  <option value="shade">Теневая / северная сторона</option>
+                  <option value="normal" selected>Умеренное солнце (по умолчанию)</option>
+                  <option value="sunny">Солнечная сторона, много света</option>
+                </select>
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Тип помещения</span>
+                <select class="form-input form-select ac-calculator__input ac-calculator__select" name="roomType" required>
+                  <option value="" disabled>Выберите вариант</option>
+                  <option value="bedroom" selected>Спальня (по умолчанию)</option>
+                  <option value="living">Гостиная</option>
+                  <option value="kids">Детская</option>
+                  <option value="office">Офис</option>
+                  <option value="kitchen">Кухня или кухня-гостиная</option>
+                  <option value="shop">Магазин / салон</option>
+                  <option value="server">Серверная / техпомещение</option>
+                  <option value="other">Другое помещение</option>
+                </select>
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Сколько человек бывает одновременно</span>
+                <input class="form-input ac-calculator__input" type="number" name="people" min="1" max="50" step="1" value="1" required />
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Окна и остекление</span>
+                <select class="form-input form-select ac-calculator__input ac-calculator__select" name="windows" required>
+                  <option value="" disabled>Выберите вариант</option>
+                  <option value="small">Небольшие окна</option>
+                  <option value="medium" selected>Стандартное остекление (по умолчанию)</option>
+                  <option value="large">Панорамные окна / много стекла</option>
+                </select>
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Теплоизоляция помещения</span>
+                <select class="form-input form-select ac-calculator__input ac-calculator__select" name="insulation" required>
+                  <option value="" disabled>Выберите вариант</option>
+                  <option value="good">Хорошая, тепло держится</option>
+                  <option value="normal" selected>Стандартная (по умолчанию)</option>
+                  <option value="weak">Слабая, быстро нагревается</option>
+                </select>
+              </label>
+              <label class="form-field ac-calculator__field">
+                <span class="form-label ac-calculator__label">Дополнительные тепловыделения</span>
+                <select class="form-input form-select ac-calculator__input ac-calculator__select" name="equipment" required>
+                  <option value="" disabled>Выберите вариант</option>
+                  <option value="low" selected>Минимальные: ТВ, ноутбук (по умолчанию)</option>
+                  <option value="medium">Средние: несколько ПК, техника</option>
+                  <option value="high">Повышенные: кухня, сервер</option>
+                  <option value="extreme">Высокие: постоянная нагрузка</option>
+                </select>
+              </label>
+            </div>
+            <div class="ac-calculator__actions">
+              <button class="button button--blue button--full ac-calculator__submit" type="submit">Рассчитать кондиционер</button>
+              <p class="ac-calculator__note">
+                Обязательные поля нужны для расчета. Итоговый подбор уточним после консультации и осмотра объекта.
+              </p>
+            </div>
+          </form>
+
+          <aside class="ac-calculator__result" data-ac-result aria-live="polite" hidden>
+            <div class="ac-calculator__result-content" data-ac-result-content>
+              <p class="ac-calculator__result-eyebrow">Результат расчета</p>
+              <h3 class="ac-calculator__result-title" data-ac-result-model>Подходящая мощность появится здесь</h3>
+              <p class="ac-calculator__result-text" data-ac-result-summary>
+                После заполнения формы мы покажем ориентир по мощности и холоду.
+              </p>
+              <div class="grid grid--2 grid--gap-sm ac-calculator__result-grid">
+                <div class="ac-calculator__metric">
+                  <span class="ac-calculator__metric-label">Холодопроизводительность</span>
+                  <strong class="ac-calculator__metric-value" data-ac-result-cooling>—</strong>
+                </div>
+                <div class="ac-calculator__metric">
+                  <span class="ac-calculator__metric-label">Тепловыделение</span>
+                  <strong class="ac-calculator__metric-value" data-ac-result-heat>—</strong>
+                </div>
+              </div>
+              <ul class="ac-calculator__result-list" data-ac-result-list>
+                <li>Учтем площадь, солнце, людей и нагрузку от техники.</li>
+              </ul>
+              <div class="ac-calculator__result-actions">
+                <a class="button button--blue button--full" href="./shop.html">В магазин</a>
+                <button class="button button--orange button--full" type="button" data-open-request-modal>Запросить точный подбор</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="useful-articles" id="usefulArticles" aria-labelledby="usefulArticlesTitle" hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Статьи</p>
+          <h2 class="section-head__title" id="usefulArticlesTitle">Полезные материалы по выбору и эксплуатации кондиционеров</h2>
+          <p class="section-head__text">Читайте полезные статьи о выборе, установке, обслуживании и безопасной эксплуатации кондиционеров. Разбираем, как подобрать мощность под помещение, где лучше разместить внутренний блок и как ухаживать за техникой, чтобы она работала тише и дольше.</p>
+        </div>
+        <div class="useful-articles__list" data-useful-articles-grid></div>
+        <p class="useful-articles__status" data-useful-articles-status hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal modal--article request-modal useful-article-modal" data-useful-article-modal hidden aria-hidden="true">
+    <div class="modal__overlay request-modal__overlay useful-article-modal__overlay" data-useful-article-close></div>
+    <div class="modal__dialog request-modal__dialog useful-article-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="usefulArticleModalTitle">
+      <button class="modal__close request-modal__close useful-article-modal__close" type="button" aria-label="Закрыть окно" data-useful-article-close>
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="modal__content request-modal__content useful-article-modal__shell">
+        <div class="media media--article-modal useful-article-modal__media">
+          <img class="media__image useful-article-modal__image" data-useful-article-image src="./assets/images/articles/safe-care/cover.png" alt="Статья" />
+        </div>
+        <div class="useful-article-modal__content">
+          <h2 class="useful-article-modal__title" id="usefulArticleModalTitle" data-useful-article-title>Заголовок статьи</h2>
+          <p class="useful-article-modal__lead" data-useful-article-lead>Краткое описание статьи.</p>
+          <div class="useful-article-modal__body" data-useful-article-content></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{{footer}}
+
+{{request}}
+
+{{backToTop}}
+
+  <script src="./js/utils.js"></script>
+  <script src="./js/menu.js"></script>
+  <script src="./js/slider.js"></script>
+  <script src="./js/faq.js"></script>
+  <script src="./js/modal.js"></script>
+  <script src="./js/back-to-top.js"></script>
+  <script src="./js/page.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

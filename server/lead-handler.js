@@ -44,7 +44,7 @@ function readJsonBody(request) {
   });
 }
 
-async function handleLeadRequest(request, response) {
+async function handleLeadRequest(request, response, localMode) {
   try {
     const payload = await readJsonBody(request);
     const validLeadPayload = validateLeadPayload(payload);
@@ -69,7 +69,7 @@ async function handleLeadRequest(request, response) {
     let deliveryResult;
 
     try {
-      deliveryResult = await deliverLead(lead);
+      deliveryResult = await deliverLead(lead, localMode);
 
       if (deliveryResult.accepted) {
         confirmLead(reservation.fingerprint, lead);

@@ -1,10 +1,68 @@
-﻿function initRequestModalV2() {
+﻿const openModals = [];
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+
+  const current = openModals.at(-1);
+  if (!current) return;
+
+  event.preventDefault();
+  if (!current.modal.classList.contains("is-success")) current.close();
+});
+
+function createModal(modal, { closeSelector, initialFocus, onClose }) {
+  function open(trigger = document.activeElement) {
+    if (!modal.hidden) return;
+
+    const entry = { modal, trigger, close };
+    openModals.push(entry);
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    syncBodyScrollLock();
+
+    requestAnimationFrame(() => {
+      if (openModals.at(-1) !== entry) return;
+      const target = initialFocus?.() || modal.querySelector(".modal__close");
+      target?.focus({ preventScroll: true });
+    });
+  }
+
+  function close() {
+    const index = openModals.findIndex((entry) => entry.modal === modal);
+    if (index === -1) return;
+
+    const [entry] = openModals.splice(index, 1);
+    if (modal.contains(document.activeElement)) document.activeElement.blur();
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    syncBodyScrollLock();
+    onClose?.();
+
+    if (index !== openModals.length) return;
+    const { trigger } = entry;
+    const previous = openModals.at(-1)?.modal;
+    if (previous && !previous.contains(trigger)) {
+      previous.querySelector(".modal__close")?.focus({ preventScroll: true });
+    } else if (trigger instanceof HTMLElement && trigger.isConnected && !trigger.closest("[hidden], :disabled")) {
+      trigger.focus({ preventScroll: true });
+    }
+  }
+
+  modal.addEventListener("click", (event) => {
+    if (event.target instanceof Element && (event.target === modal || event.target.closest(closeSelector))) {
+      close();
+    }
+  });
+
+  return { open, close, isActive: () => openModals.at(-1)?.modal === modal };
+}
+
+function initRequestModalV2() {
   const modal = document.querySelector("[data-request-modal]");
   if (!(modal instanceof HTMLElement)) return;
 
   const dialog = modal.querySelector(".request-modal__dialog");
   const openButtons = document.querySelectorAll("[data-open-request-modal]");
-  const closeButtons = modal.querySelectorAll("[data-request-close]");
   const form = modal.querySelector(".request-form");
   const successBlock = modal.querySelector("[data-request-success]");
   const successCloseButton = modal.querySelector("[data-request-success-close]");
@@ -15,8 +73,6 @@
   const agreeInput = modal.querySelector('input[name="agree"]');
   const messageInput = modal.querySelector('textarea[name="message"]');
   const messageCounter = modal.querySelector("[data-message-counter]");
-
-  let lastFocusedTrigger = null;
 
   if (!(dialog instanceof HTMLElement) || !(form instanceof HTMLFormElement) || !openButtons.length) {
     return;
@@ -39,15 +95,6 @@
     updateMessageCounter();
   }
 
-  function isMobileMenuOpen() {
-    const mobileMenu = document.getElementById("mobileMenu");
-    return Boolean(mobileMenu && mobileMenu.classList.contains("is-open"));
-  }
-
-  function syncRequestBodyScrollLock() {
-    syncBodyScrollLock("request-modal", !modal.hidden);
-  }
-
   function setSuccessState(isSuccess) {
     modal.classList.toggle("is-success", isSuccess);
 
@@ -56,11 +103,8 @@
     }
   }
 
-  function isSuccessState() {
-    return modal.classList.contains("is-success");
-  }
-
   function resetUiState() {
+    setSuccessState(false);
     setFormFeedback(feedback, "", "");
     setButtonLoadingState(
       submitButton,
@@ -70,88 +114,20 @@
     );
   }
 
-  function canRestoreFocus(element) {
-    return (
-      element instanceof HTMLElement &&
-      element.isConnected &&
-      !element.hasAttribute("disabled") &&
-      element.offsetParent !== null
-    );
-  }
-
-  function openModal() {
-    setSuccessState(false);
-    resetUiState();
-    document.documentElement.scrollLeft = 0;
-    document.body.scrollLeft = 0;
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    syncRequestBodyScrollLock();
-
-    requestAnimationFrame(() => {
-      const targetField = nameInput || phoneInput || modal.querySelector("button");
-      targetField?.focus();
-    });
-  }
-
-  function closeModal() {
-    const activeElement = document.activeElement;
-
-    if (activeElement instanceof HTMLElement && modal.contains(activeElement)) {
-      activeElement.blur();
-    }
-
-    setSuccessState(false);
-    resetUiState();
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    syncRequestBodyScrollLock();
-
-    if (canRestoreFocus(lastFocusedTrigger)) {
-      lastFocusedTrigger.focus();
-    }
-  }
+  const request = createModal(modal, {
+    closeSelector: "[data-request-close], [data-request-success-close]",
+    initialFocus: () => nameInput || phoneInput,
+    onClose: resetUiState,
+  });
 
   openButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      lastFocusedTrigger = button;
-      openModal();
+      resetUiState();
+      document.documentElement.scrollLeft = 0;
+      document.body.scrollLeft = 0;
+      const trigger = button.closest("#mobileMenu") ? document.querySelector(".burger") : button;
+      request.open(trigger);
     });
-  });
-
-  closeButtons.forEach((button) => {
-    button.addEventListener("click", closeModal);
-  });
-
-  if (successCloseButton instanceof HTMLButtonElement) {
-    successCloseButton.addEventListener("click", closeModal);
-  }
-
-  modal.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-
-    if (!target || isSuccessState()) {
-      return;
-    }
-
-    if (target.closest("[data-request-close]")) {
-      closeModal();
-      return;
-    }
-
-    if (target === modal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden && !isSuccessState()) {
-      closeModal();
-    }
-  });
-
-  dialog.addEventListener("click", (event) => {
-    event.stopPropagation();
   });
 
   if (phoneInput instanceof HTMLInputElement) {
@@ -248,7 +224,7 @@
 
       resetUiState();
       setSuccessState(true);
-      successCloseButton?.focus();
+      if (request.isActive()) successCloseButton?.focus();
     } catch (error) {
       setButtonLoadingState(
         submitButton,
@@ -272,7 +248,6 @@ function initCouponModal() {
   if (!(modal instanceof HTMLElement)) return;
 
   const dialog = modal.querySelector(".coupon-modal__dialog");
-  const closeButtons = modal.querySelectorAll("[data-coupon-close]");
   const form = modal.querySelector(".coupon-form");
   const successBlock = modal.querySelector("[data-coupon-success]");
   const successCloseButton = modal.querySelector("[data-coupon-success-close]");
@@ -294,20 +269,6 @@ function initCouponModal() {
   const SESSION_SHOWN_KEY = "gorcomfortCouponShown";
   const SHOW_DELAY_MS = 60000;
 
-  function isMobileMenuOpen() {
-    const mobileMenu = document.getElementById("mobileMenu");
-    return Boolean(mobileMenu && mobileMenu.classList.contains("is-open"));
-  }
-
-  function isRequestModalOpen() {
-    const requestModal = document.querySelector("[data-request-modal]");
-    return Boolean(requestModal && !requestModal.hidden);
-  }
-
-  function syncCouponBodyScrollLock() {
-    syncBodyScrollLock("coupon-modal", !modal.hidden);
-  }
-
   function setSuccessState(isSuccess) {
     modal.classList.toggle("is-success", isSuccess);
 
@@ -318,11 +279,8 @@ function initCouponModal() {
     form.hidden = isSuccess;
   }
 
-  function isSuccessState() {
-    return modal.classList.contains("is-success");
-  }
-
   function resetUiState() {
+    setSuccessState(false);
     nameInput.setCustomValidity("");
     phoneInput.setCustomValidity("");
     setFormFeedback(feedback, "", "");
@@ -334,32 +292,11 @@ function initCouponModal() {
     );
   }
 
-  function openModal() {
-    setSuccessState(false);
-    resetUiState();
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    sessionStorage.setItem(SESSION_SHOWN_KEY, "true");
-    syncCouponBodyScrollLock();
-
-    requestAnimationFrame(() => {
-      nameInput.focus();
-    });
-  }
-
-  function closeModal() {
-    const activeElement = document.activeElement;
-
-    if (activeElement instanceof HTMLElement && modal.contains(activeElement)) {
-      activeElement.blur();
-    }
-
-    setSuccessState(false);
-    resetUiState();
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    syncCouponBodyScrollLock();
-  }
+  const coupon = createModal(modal, {
+    closeSelector: "[data-coupon-close], [data-coupon-success-close]",
+    initialFocus: () => nameInput,
+    onClose: resetUiState,
+  });
 
   function scheduleModal() {
     if (sessionStorage.getItem(SESSION_SHOWN_KEY) === "true") {
@@ -380,12 +317,14 @@ function initCouponModal() {
         return;
       }
 
-      if (document.hidden || isRequestModalOpen()) {
+      if (document.hidden || document.body.classList.contains("is-modal-open")) {
         window.setTimeout(scheduleModal, 5000);
         return;
       }
 
-      openModal();
+      resetUiState();
+      coupon.open();
+      sessionStorage.setItem(SESSION_SHOWN_KEY, "true");
     }, remaining);
   }
 
@@ -395,24 +334,6 @@ function initCouponModal() {
 
   phoneInput.addEventListener("input", () => {
     phoneInput.value = formatRussianPhone(phoneInput.value);
-  });
-
-  closeButtons.forEach((button) => {
-    button.addEventListener("click", closeModal);
-  });
-
-  if (successCloseButton instanceof HTMLButtonElement) {
-    successCloseButton.addEventListener("click", closeModal);
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden && !isSuccessState()) {
-      closeModal();
-    }
-  });
-
-  dialog.addEventListener("click", (event) => {
-    event.stopPropagation();
   });
 
   form.addEventListener("submit", async (event) => {
@@ -467,7 +388,7 @@ function initCouponModal() {
       form.reset();
       resetUiState();
       setSuccessState(true);
-      successCloseButton?.focus();
+      if (coupon.isActive()) successCloseButton?.focus();
     } catch (error) {
       setButtonLoadingState(
         submitButton,

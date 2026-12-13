@@ -14,10 +14,20 @@ This project now includes a lightweight local Node.js server for lead processing
 
 ## Local start
 
-1. Install Node.js 18 or newer.
-2. Copy `.env.example` to `.env`.
-3. Run `npm run dev`.
-4. Open `http://localhost:3000`.
+1. Install Node.js 18 or newer and run `npm ci` in the project directory to install dependencies.
+2. Run `npm run dev` (`npm.cmd run dev` in Windows PowerShell).
+3. Open `http://localhost:3000`. If `PORT` is set in `.env`, use that port.
+
+Development mode listens on the loopback interface. The API validates form submissions and returns a test confirmation without sending them to email, Telegram, or Google Sheets. An `.env` file is optional for local use.
+
+Use `npm start` to run the server with the notification providers configured in `.env`.
+
+## Editing and building pages
+
+- Edit page content in `site/pages/` and shared headers, footers, and dialogs in `site/partials/`.
+- Edit menu links and company contact details in `site/data.json`. The desktop menu, mobile menu, and footer navigation use the same list.
+- Run `npm run build` after editing templates or data. `npm run dev` also builds the pages when the server starts.
+- Include the generated root HTML files when publishing to GitHub Pages. `npm run check:site` checks that all five outputs match their sources without rewriting files.
 
 ## Telegram later
 

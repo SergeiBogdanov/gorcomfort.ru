@@ -60,7 +60,7 @@ function initMenu() {
     mobileMenu.hidden = false;
     mobileMenu.classList.add("is-open");
     burger.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+    syncBodyScrollLock();
   }
 
   function closeMenu() {
@@ -69,7 +69,7 @@ function initMenu() {
     mobileMenu.classList.remove("is-open");
     mobileMenu.hidden = true;
     burger.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+    syncBodyScrollLock();
   }
 
   function toggleMenu() {
@@ -149,13 +149,9 @@ function initMenu() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeAllDropdowns();
-    }
-
-    if (event.key === "Escape" && mobileMenu.classList.contains("is-open")) {
-      closeMenu();
-    }
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    closeAllDropdowns();
+    if (isMenuOpen()) closeMenu();
   });
 
   window.addEventListener("resize", () => {

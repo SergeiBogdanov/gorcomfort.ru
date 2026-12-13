@@ -1,0 +1,49 @@
+{
+  "business": {
+    "name": "Городской комфорт",
+    "city": "Нижний Новгород",
+    "region": "Нижегородская область",
+    "primaryPhone": "+79040502111",
+    "secondaryPhone": "+79990781040",
+    "email": "1bd@mail.ru",
+    "telegramUrl": "https://t.me/DimitriiBo",
+    "officeStreet": "ул. Ярошенко, 7",
+    "warehouseStreet": "ул. Красных зорь, 27",
+    "warehouseMapUrl": "https://yandex.ru/maps/47/nizhny-novgorod/house/ulitsa_krasnykh_zor_27/YEoYfgFmTUMOQFtsfX9yc3ViYQ%3D%3D/",
+    "warehouseMapFrameUrl": "https://yandex.ru/maps/47/nizhny-novgorod/house/ulitsa_krasnykh_zor_27/YEoYfgFmTUMOQFtsfX9yc3ViYQ==/?ll=43.867042%2C56.332724&utm_medium=mapframe&utm_source=maps&z=17.96",
+    "warehouseMapEmbedUrl": "https://yandex.ru/map-widget/v1/?ll=43.867042%2C56.332724&mode=whatshere&whatshere%5Bpoint%5D=43.866071%2C56.332859&whatshere%5Bzoom%5D=17&z=17.96",
+    "opens": "09:00",
+    "closes": "21:00"
+  },
+  "navigation": [
+    {
+      "label": "Главная",
+      "page": "index.html",
+      "sections": [
+        { "label": "Основные разделы", "anchor": "quickLinksTitle" },
+        { "label": "Услуги и цены", "anchor": "services" },
+        { "label": "Нам доверяют", "anchor": "trusted" },
+        { "label": "Наши работы", "anchor": "works" },
+        { "label": "FAQ", "anchor": "faq" },
+        { "label": "Контакты", "anchor": "contacts", "showInFooter": true }
+      ]
+    },
+    { "label": "Магазин", "page": "shop.html" },
+    {
+      "label": "Услуги",
+      "page": "services.html",
+      "sections": [
+        { "label": "Описание работ", "anchor": "servicesDetails" },
+        { "label": "Услуги и цены", "anchor": "servicesCatalog" }
+      ]
+    },
+    {
+      "label": "Полезное",
+      "page": "useful.html",
+      "sections": [
+        { "label": "Онлайн-расчет", "anchor": "usefulCalculator" },
+        { "label": "Статьи", "anchor": "usefulArticles", "hidden": true }
+      ]
+    }
+  ]
+}
