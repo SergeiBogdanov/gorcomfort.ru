@@ -1,3 +1,5 @@
+const { getPhoneLinks } = require("./phone");
+
 function getTelegramConfig() {
   return {
     botToken: process.env.TELEGRAM_BOT_TOKEN || "",
@@ -31,11 +33,6 @@ function buildLeadPageUrl(page, siteUrl) {
 
 function buildLeadPageLabel(page, siteUrl) {
   return buildLeadPageUrl(page, siteUrl).replace(/^https?:\/\//i, "");
-}
-
-function buildPhoneHref(phone) {
-  const digits = String(phone || "").replace(/\D/g, "");
-  return digits ? `tel:+${digits}` : "";
 }
 
 function formatLeadDateTime(value) {
@@ -73,7 +70,7 @@ function buildTelegramMessage(lead, siteUrl) {
   const typeLabel = getLeadTypeLabel(lead.type);
   const pageLabel = buildLeadPageLabel(lead.page, siteUrl);
   const pageUrl = buildLeadPageUrl(lead.page, siteUrl);
-  const phoneHref = buildPhoneHref(lead.phone);
+  const { number, callUrl } = getPhoneLinks(lead.phone, buildLeadPageUrl("/", siteUrl));
   const timeLabel = formatLeadDateTime(lead.createdAt);
   const title =
     lead.type === "coupon"
@@ -88,11 +85,7 @@ function buildTelegramMessage(lead, siteUrl) {
     `<b>ID:</b> ${escapeTelegramHtml(lead.id || "Не указано")}`,
     `<b>Тип заявки:</b> ${escapeTelegramHtml(typeLabel)}`,
     `<b>Имя:</b> ${escapeTelegramHtml(lead.name || "Не указано")}`,
-    phoneHref
-      ? `<b>Телефон:</b> <a href="${escapeTelegramHtml(
-          phoneHref
-        )}">${escapeTelegramHtml(lead.phone || "")}</a>`
-      : `<b>Телефон:</b> ${escapeTelegramHtml(lead.phone || "Не указано")}`,
+    `<b>Телефон:</b> ${escapeTelegramHtml(number)} · <a href="${escapeTelegramHtml(callUrl)}">Позвонить</a>`,
     `<b>Услуга:</b> ${escapeTelegramHtml(lead.service || "Не указана")}`,
     `<b>Комментарий:</b> ${escapeTelegramHtml(lead.message || "Не указан")}`,
     `<b>Страница:</b> <a href="${escapeTelegramHtml(

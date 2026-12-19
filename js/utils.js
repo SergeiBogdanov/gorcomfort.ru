@@ -87,8 +87,30 @@ function syncBodyScrollLock() {
   document.body.classList.toggle("is-modal-open", Boolean(overlay));
 }
 
-async function submitLead(payload) {
+function createLeadSignal() {
+  const timeout = 20_000;
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(timeout);
+
+  const controller = new AbortController();
+  window.setTimeout(() => controller.abort(), timeout);
+  return controller.signal;
+}
+
+function leadConnectionMessage(signal, checkingPrices = false) {
+  const reason = navigator.onLine === false
+    ? "Нет подключения к интернету."
+    : signal.aborted
+      ? "Сервер не ответил за 20 секунд."
+      : "Соединение прервалось.";
+  const status = checkingPrices
+    ? "Не удалось проверить цены. Заявка не отправлена."
+    : "Не удалось подтвердить отправку заявки.";
+  return `${reason} ${status} Проверьте соединение и попробуйте ещё раз.`;
+}
+
+async function submitLead(payload, signal = createLeadSignal()) {
   let response;
+  let result;
 
   try {
     response = await fetch("/api/leads", {
@@ -97,19 +119,14 @@ async function submitLead(payload) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
+      signal,
     });
-  } catch (error) {
-    throw new Error(
-      "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443 \u0438\u0437-\u0437\u0430 \u043E\u0448\u0438\u0431\u043A\u0438 \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0435 \u0440\u0430\u0437."
-    );
-  }
-
-  let result = null;
-
-  try {
     result = await response.json();
   } catch (error) {
-    result = null;
+    if (error instanceof SyntaxError) {
+      throw new Error("Не удалось подтвердить отправку заявки. Попробуйте ещё раз.");
+    }
+    throw new Error(leadConnectionMessage(signal));
   }
 
   if (!response.ok || !result?.ok) {

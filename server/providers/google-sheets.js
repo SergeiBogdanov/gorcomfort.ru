@@ -1,4 +1,5 @@
 const { google } = require("googleapis");
+const { getPhoneLinks } = require("./phone");
 
 function getSheetsConfig() {
   return {
@@ -68,11 +69,6 @@ function buildHyperlinkFormula(url, label) {
   )}")`;
 }
 
-function buildPhoneHref(phone) {
-  const digits = String(phone || "").replace(/\D/g, "");
-  return digits ? `tel:+${digits}` : "";
-}
-
 function getLeadTypeLabel(type) {
   if (type === "coupon") return "Купон / скидка";
   if (type === "cart") return "Корзина";
@@ -80,6 +76,7 @@ function getLeadTypeLabel(type) {
 }
 
 function buildLeadRow(lead, siteUrl) {
+  const { number, callUrl } = getPhoneLinks(lead.phone, buildLeadPageLabel("/", siteUrl));
   const pageLabel = buildLeadPageLabel(lead.page, siteUrl);
   const text = (value) => ({ userEnteredValue: { stringValue: String(value ?? "") } });
 
@@ -88,7 +85,7 @@ function buildLeadRow(lead, siteUrl) {
     { userEnteredValue: { numberValue: toSheetDateTime(lead.createdAt) } },
     text(getLeadTypeLabel(lead.type)),
     text(lead.name),
-    text(lead.phone),
+    { userEnteredValue: { formulaValue: buildHyperlinkFormula(callUrl, number) } },
     text(lead.service),
     text(lead.message),
     {
@@ -136,6 +133,12 @@ async function resolveSheetId(sheets, config) {
 
 async function insertLeadAtTop(sheets, config, rowValues) {
   const sheetId = await resolveSheetId(sheets, config);
+  const backgroundColorStyle = { rgbColor: { red: 1, green: 0.95, blue: 0.6 } };
+  const values = rowValues.map((cell) => ({
+    ...cell,
+    userEnteredFormat: { backgroundColorStyle },
+  }));
+  // Column A holds the checkbox, followed by the lead fields in B:J.
 
   await sheets.spreadsheets.batchUpdate({
     spreadsheetId: config.spreadsheetId,
@@ -154,9 +157,26 @@ async function insertLeadAtTop(sheets, config, rowValues) {
         },
         {
           updateCells: {
+            start: { sheetId, rowIndex: 1, columnIndex: 1 },
+            rows: [{ values }],
+            fields: "userEnteredValue,userEnteredFormat.backgroundColorStyle",
+          },
+        },
+        {
+          updateCells: {
             start: { sheetId, rowIndex: 1, columnIndex: 0 },
-            rows: [{ values: rowValues }],
-            fields: "userEnteredValue",
+            rows: [{
+              values: [{
+                userEnteredValue: { boolValue: false },
+                userEnteredFormat: { backgroundColorStyle },
+                dataValidation: {
+                  condition: { type: "BOOLEAN" },
+                  strict: true,
+                  showCustomUi: true,
+                },
+              }],
+            }],
+            fields: "userEnteredValue,userEnteredFormat.backgroundColorStyle,dataValidation",
           },
         },
         {
@@ -165,8 +185,8 @@ async function insertLeadAtTop(sheets, config, rowValues) {
               sheetId,
               startRowIndex: 1,
               endRowIndex: 2,
-              startColumnIndex: 1,
-              endColumnIndex: 2,
+              startColumnIndex: 2,
+              endColumnIndex: 3,
             },
             cell: {
               userEnteredFormat: {

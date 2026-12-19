@@ -750,11 +750,14 @@ body.has-quote-cart-bar .back-to-top {
 }
 
 .quote-cart-item {
+  --remove-size: 38px;
+  --remove-inset: 10px;
   position: relative;
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 22px;
   padding: 20px;
+  padding-top: calc(var(--remove-inset) + var(--remove-size) + 8px);
   border: 1px solid rgba(11, 120, 227, 0.1);
   border-radius: 28px;
   background: #ffffff;
@@ -774,22 +777,20 @@ body.has-quote-cart-bar .back-to-top {
 }
 
 .quote-cart-item__content {
-  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-right: 52px;
 }
 
 .quote-cart-item__remove {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: var(--remove-inset);
+  right: var(--remove-inset);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: var(--remove-size);
+  height: var(--remove-size);
   border: 1px solid rgba(11, 120, 227, 0.16);
   border-radius: 999px;
   background: #ffffff;

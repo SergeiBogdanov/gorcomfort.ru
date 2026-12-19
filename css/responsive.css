@@ -270,37 +270,26 @@
   .quote-cart-item {
     grid-template-columns: minmax(128px, 150px) minmax(0, 1fr);
     align-items: start;
-    gap: 16px;
+    gap: 10px 16px;
   }
 
   .quote-cart-item__media {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     width: 100%;
     max-width: none;
   }
 
   .quote-cart-item__content {
     display: contents;
-    padding-right: 0;
-  }
-
-  .quote-cart-item__remove {
-    position: static;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    align-self: start;
-    z-index: 1;
   }
 
   .quote-cart-item__title {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
     align-self: start;
     min-width: 0;
-    padding-right: 44px;
-    margin-top: 30px;
+    overflow-wrap: anywhere;
   }
 
   .quote-cart-item__price {
@@ -308,7 +297,8 @@
     grid-row: 1;
     align-self: start;
     margin: 0;
-    padding-right: 44px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .quote-cart-item__text {
@@ -318,7 +308,7 @@
   .quote-cart-item__bottom {
     display: grid;
     grid-column: 1 / -1;
-    grid-row: 2;
+    grid-row: 3;
     grid-template-columns: minmax(128px, 150px) minmax(0, 1fr);
     align-items: center;
     gap: 16px;
@@ -585,10 +575,11 @@
   }
 
   .quote-cart-item {
-    padding: 16px;
+    padding-inline: 16px;
+    padding-bottom: 16px;
     border-radius: 22px;
     grid-template-columns: minmax(112px, 136px) minmax(0, 1fr);
-    gap: 14px;
+    column-gap: 14px;
   }
 
   .quote-cart-item__media {
@@ -808,15 +799,10 @@
     padding: 0 16px;
   }
 
-  .quote-cart-item__content {
-    display: contents;
-    padding-right: 0;
-  }
-
   .quote-cart-item {
-    position: relative;
+    --remove-size: 34px;
+    --remove-inset: 8px;
     grid-template-columns: minmax(92px, 108px) minmax(0, 1fr);
-    gap: 10px 14px;
     overflow: hidden;
   }
 
@@ -824,26 +810,9 @@
     overflow-x: hidden;
   }
 
-  .quote-cart-item__media {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: 100%;
-    align-self: start;
-  }
-
-  .quote-cart-item__title,
-  .quote-cart-item__price {
-    grid-column: 2;
-    min-width: 0;
-    padding-right: 34px;
-  }
-
   .quote-cart-item__title {
-    grid-row: 2;
-    align-self: start;
     font-size: 1rem;
     line-height: 1.16;
-    overflow-wrap: anywhere;
   }
 
   .quote-cart-item__price {
@@ -882,13 +851,6 @@
   .quote-cart-item__sum {
     min-width: 0;
     font-size: 0.94rem;
-  }
-
-  .quote-cart-item__remove {
-    top: 0;
-    right: 0;
-    width: 34px;
-    height: 34px;
   }
 
   .site-logo {

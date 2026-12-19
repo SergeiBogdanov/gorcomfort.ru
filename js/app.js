@@ -589,12 +589,15 @@ function initQuoteCartBar() {
     );
   }
 
-  async function confirmCartPrices(cart, feedback) {
+  async function confirmCartPrices(cart, feedback, signal) {
     let products;
     try {
-      products = await loadShopProducts();
-    } catch {
-      setFormFeedback(feedback, "Не удалось проверить цены. Попробуйте ещё раз.", "error");
+      products = await loadShopProducts(signal);
+    } catch (error) {
+      const message = signal.aborted || error instanceof TypeError || navigator.onLine === false
+        ? leadConnectionMessage(signal, true)
+        : "Не удалось проверить цены. Попробуйте ещё раз.";
+      setFormFeedback(feedback, message, "error");
       return false;
     }
 
@@ -647,20 +650,13 @@ function initQuoteCartBar() {
       return;
     }
 
-    const feedback = ensureFormFeedback(form, false, ".quote-cart-form__bottom");
-    const cart = readCart();
-    const nameValue = nameInput.value.trim();
-    const phoneValue = phoneInput.value;
-    const phoneDigits = phoneValue.replace(/\D/g, "");
-
-    nameInput.setCustomValidity("");
-    phoneInput.setCustomValidity("");
-    agreeInput.setCustomValidity("");
-    setFormFeedback(feedback, "", "");
-
     if (submitButton.dataset.loading === "true") {
       return;
     }
+
+    const feedback = ensureFormFeedback(form, false, ".quote-cart-form__bottom");
+    const cart = readCart();
+    setFormFeedback(feedback, "", "");
 
     if (!cart.length) {
       setFormFeedback(feedback, "В корзине нет товаров для заявки.", "error");
@@ -668,39 +664,49 @@ function initQuoteCartBar() {
       return;
     }
 
-    if (!isValidPersonName(nameValue)) {
-      nameInput.setCustomValidity("Введите имя только буквами, без цифр.");
-      nameInput.reportValidity();
-      nameInput.focus();
+    function readValidContact() {
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value;
+      nameInput.setCustomValidity("");
+      phoneInput.setCustomValidity("");
+      agreeInput.setCustomValidity("");
+
+      let invalidInput;
+      if (!isValidPersonName(name)) {
+        invalidInput = nameInput;
+        nameInput.setCustomValidity("Введите имя только буквами, без цифр.");
+      } else if (phone.replace(/\D/g, "").length !== 11) {
+        invalidInput = phoneInput;
+        phoneInput.setCustomValidity("Введите корректный номер телефона.");
+      } else if (!agreeInput.checked) {
+        invalidInput = agreeInput;
+        agreeInput.setCustomValidity("Нужно дать согласие на обработку данных.");
+      } else {
+        return { name, phone };
+      }
+
+      invalidInput.reportValidity();
+      invalidInput.focus();
       updateCartSubmitState();
-      return;
+      return null;
     }
 
-    if (phoneDigits.length !== 11) {
-      phoneInput.setCustomValidity("Введите корректный номер телефона.");
-      phoneInput.reportValidity();
-      phoneInput.focus();
-      updateCartSubmitState();
-      return;
-    }
+    if (!readValidContact()) return;
 
-    if (!agreeInput.checked) {
-      agreeInput.setCustomValidity("Нужно дать согласие на обработку данных.");
-      agreeInput.reportValidity();
-      agreeInput.focus();
-      updateCartSubmitState();
-      return;
-    }
-
+    const signal = createLeadSignal();
     submitButton.dataset.loading = "true";
     setButtonLoadingState(submitButton, true, "Отправить заявку", "Проверяем цены...");
     try {
-      if (!(await confirmCartPrices(cart, feedback))) return;
+      if (!(await confirmCartPrices(cart, feedback, signal))) return;
     } finally {
       submitButton.dataset.loading = "false";
       setButtonLoadingState(submitButton, false, "Отправить заявку", "Проверяем цены...");
       updateCartSubmitState();
     }
+
+    // Пока загружался каталог, покупатель мог изменить контакты или снять согласие.
+    const contact = readValidContact();
+    if (!contact) return;
 
     const totalQuantity = getItemsCount(cart);
     const totalSum = getItemsSum(cart);
@@ -714,8 +720,8 @@ function initQuoteCartBar() {
 
     const payload = {
       type: "cart",
-      name: nameValue,
-      phone: phoneValue,
+      name: contact.name,
+      phone: contact.phone,
       service: "Покупка из магазина",
       message: items
         .map(
@@ -748,7 +754,7 @@ function initQuoteCartBar() {
     updateCartSubmitState();
 
     try {
-      await submitLead(payload);
+      await submitLead(payload, signal);
 
       rememberSuccessfulLead(signature);
       form.reset();
@@ -952,8 +958,9 @@ function initAnchorScroll() {
   });
 }
 
-async function loadShopProducts() {
+async function loadShopProducts(signal) {
   const response = await fetch("./assets/data/catalog.json", {
+    signal,
     headers: { Accept: "application/json" },
     cache: "no-cache",
   });

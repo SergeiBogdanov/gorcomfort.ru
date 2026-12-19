@@ -117,12 +117,14 @@ function initRequestModalV2() {
   const request = createModal(modal, {
     closeSelector: "[data-request-close], [data-request-success-close]",
     initialFocus: () => nameInput || phoneInput,
-    onClose: resetUiState,
+    onClose: () => {
+      if (!submitButton?.disabled) resetUiState();
+    },
   });
 
   openButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      resetUiState();
+      if (!submitButton?.disabled) resetUiState();
       document.documentElement.scrollLeft = 0;
       document.body.scrollLeft = 0;
       const trigger = button.closest("#mobileMenu") ? document.querySelector(".burger") : button;
@@ -138,6 +140,7 @@ function initRequestModalV2() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitButton?.disabled) return;
 
     const serviceInput = form.elements.namedItem("service");
     const nameValue = nameInput instanceof HTMLInputElement ? nameInput.value.trim() : "";

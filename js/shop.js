@@ -1,9 +1,10 @@
-async function initShopCatalog() {
+﻿async function initShopCatalog() {
   const filterFields = Array.from(document.querySelectorAll("[data-shop-filter]"));
   const searchInput = document.querySelector("[data-shop-search-input]");
   const searchSubmitButton = document.querySelector("[data-shop-search-submit]");
   const searchClearButton = document.querySelector("[data-shop-search-clear]");
   const sortField = document.querySelector("[data-shop-sort]");
+  const resetButton = document.querySelector("[data-shop-reset]");
   const countElement = document.querySelector("[data-shop-count]");
   const emptyState = document.querySelector("[data-shop-empty]");
   const statusElement = document.querySelector("[data-shop-status]");
@@ -18,6 +19,7 @@ async function initShopCatalog() {
     !(searchSubmitButton instanceof HTMLButtonElement) ||
     !(searchClearButton instanceof HTMLButtonElement) ||
     !(sortField instanceof HTMLSelectElement) ||
+    !(resetButton instanceof HTMLButtonElement) ||
     !(countElement instanceof HTMLElement) ||
     !(emptyState instanceof HTMLElement) ||
     !(statusElement instanceof HTMLElement) ||
@@ -107,11 +109,6 @@ async function initShopCatalog() {
       .replace(/'/g, "&#39;");
   }
 
-  function getFieldValue(name) {
-    const field = filterFields.find((item) => item instanceof HTMLSelectElement && item.name === name);
-    return field instanceof HTMLSelectElement ? field.value : "all";
-  }
-
   function getSortValue() {
     return sortField.value || "default";
   }
@@ -127,6 +124,12 @@ async function initShopCatalog() {
     const hasValue = searchInput.value.trim().length > 0;
     searchClearButton.hidden = !hasValue;
     searchClearButton.setAttribute("aria-hidden", hasValue ? "false" : "true");
+    updateResetVisibility();
+  }
+
+  function updateResetVisibility() {
+    resetButton.disabled = !searchInput.value.trim() && !appliedSearchQuery &&
+      sortField.value === "default" && filterFields.every((field) => field.value === "all");
   }
 
   function setStatus(message, isVisible = true) {
@@ -154,6 +157,7 @@ async function initShopCatalog() {
   function normalizeProduct(product) {
     return {
       ...product,
+      power: powerFilters.find((range) => Number(product.powerKw) <= range.max)?.value,
       image: typeof product.image === "string" && product.image.trim() ? product.image : productPlaceholderImage,
       imageAlt:
         typeof product.imageAlt === "string" && product.imageAlt.trim()
@@ -165,49 +169,38 @@ async function initShopCatalog() {
     };
   }
 
-  function populateFilters(items) {
-    filterFields.forEach((field) => {
-      if (!(field instanceof HTMLSelectElement)) return;
+  function updateFilterOptions(items, activeFilters) {
+    for (const field of filterFields) {
+      const { name, value } = field;
+      // Ограничиваем список только остальными фильтрами, чтобы выбор можно было изменить.
+      const otherFilters = activeFilters.filter(([key]) => key !== name);
+      const available = new Set(
+        items.filter((product) => matchesFilters(product, otherFilters))
+          .map((product) => product[name])
+          .filter(Boolean)
+      );
 
-      const defaultLabels = {
-        power: "Любая мощность",
-        size: "Любой типоразмер",
-        compressor: "Любой",
-        brand: "Любой производитель",
-      };
+      // Если поиск исключил выбранный вариант, оставляем его видимым для сброса.
+      const unavailable = value !== "all" && !available.has(value);
+      if (unavailable) available.add(value);
 
-      const values =
-        field.name === "power"
-          ? powerFilters.map((item) => item.value)
-          : Array.from(
-              new Set(
-                items
-                  .map((item) => {
-                    if (field.name === "size") return item.size;
-                    if (field.name === "compressor") return item.compressor;
-                    if (field.name === "brand") return item.brand;
-                    return "";
-                  })
-                  .filter(Boolean)
-              )
-            ).sort(filterConfig[field.name]?.sort);
+      const config = filterConfig[name];
+      const values = name === "power"
+        ? powerFilters.map((range) => range.value).filter((key) => available.has(key))
+        : [...available].sort(config.sort);
 
-      field.innerHTML = "";
-
-      const allOption = document.createElement("option");
-      allOption.value = "all";
-      allOption.textContent = defaultLabels[field.name] || "Все варианты";
-      field.appendChild(allOption);
-
-      values.forEach((value) => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = filterConfig[field.name]?.label(value) || value;
-        field.appendChild(option);
+      const options = values.map((key) => {
+        const option = new Option(config.label(key), key);
+        option.disabled = unavailable && key === value;
+        return option;
       });
+      field.replaceChildren(field.options[0], ...options);
+      field.value = value;
+    }
+  }
 
-      field.value = "all";
-    });
+  function matchesFilters(product, filters) {
+    return filters.every(([key, value]) => product[key] === value);
   }
 
   function createCardMarkup(product) {
@@ -362,30 +355,16 @@ async function initShopCatalog() {
   }
 
   function applyFilters() {
-    const currentFilters = {
-      power: getFieldValue("power"),
-      size: getFieldValue("size"),
-      compressor: getFieldValue("compressor"),
-      brand: getFieldValue("brand"),
-    };
-    const filteredProducts = products
-      .filter((product) => {
-        if (!appliedSearchQuery) return true;
-        return normalizeSearchQuery(product.title).includes(appliedSearchQuery);
-      })
-      .filter((product) =>
-        Object.entries(currentFilters).every(([key, value]) => {
-          if (!value || value === "all") return true;
-          if (key === "power") {
-            const range = powerFilters.find((item) => Number(product.powerKw) <= item.max);
-            return range?.value === value;
-          }
-          if (key === "size") return product.size === value;
-          if (key === "compressor") return product.compressor === value;
-          if (key === "brand") return product.brand === value;
-          return true;
-        })
-      );
+    updateResetVisibility();
+    const activeFilters = filterFields
+      .filter((field) => field.value !== "all")
+      .map((field) => [field.name, field.value]);
+    const searchResults = appliedSearchQuery
+      ? products.filter((product) => normalizeSearchQuery(product.title).includes(appliedSearchQuery))
+      : products;
+
+    updateFilterOptions(searchResults, activeFilters);
+    const filteredProducts = searchResults.filter((product) => matchesFilters(product, activeFilters));
 
     const sortValue = getSortValue();
     const sortedProducts = [...filteredProducts];
@@ -493,6 +472,11 @@ async function initShopCatalog() {
 
   searchSubmitButton.addEventListener("click", applySearch);
   searchClearButton.addEventListener("click", clearSearch);
+  resetButton.addEventListener("click", () => {
+    for (const field of filterFields) field.value = "all";
+    sortField.value = "default";
+    clearSearch();
+  });
 
   sortField.addEventListener("change", resetCatalogLimit);
 
@@ -599,7 +583,6 @@ async function initShopCatalog() {
 
     const productResponses = await loadShopProducts();
     products = productResponses.map(normalizeProduct).filter((product) => product.isVisible);
-    populateFilters(products);
     searchInput.value = "";
     appliedSearchQuery = "";
     updateSearchClearVisibility();

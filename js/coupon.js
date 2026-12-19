@@ -50,7 +50,9 @@ function initCouponModal() {
   const coupon = createModal(modal, {
     closeSelector: "[data-coupon-close], [data-coupon-success-close]",
     initialFocus: () => nameInput,
-    onClose: resetUiState,
+    onClose: () => {
+      if (!submitButton?.disabled) resetUiState();
+    },
   });
 
   function scheduleModal() {
@@ -77,7 +79,7 @@ function initCouponModal() {
         return;
       }
 
-      resetUiState();
+      if (!submitButton?.disabled) resetUiState();
       coupon.open();
       sessionStore.setItem(SESSION_SHOWN_KEY, "true");
     }, remaining);
@@ -93,6 +95,7 @@ function initCouponModal() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitButton?.disabled) return;
 
     const nameValue = nameInput.value.trim();
     const phoneDigits = phoneInput.value.replace(/\D/g, "");

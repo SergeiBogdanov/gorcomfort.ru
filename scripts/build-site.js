@@ -88,6 +88,7 @@ function jsonForScript(value) {
 
 const { name, city, region, primaryPhone, secondaryPhone, email, officeStreet, warehouseStreet, opens, closes } = business;
 const businessText = {
+  siteUrl: business.siteUrl,
   companyName: name,
   city,
   region,

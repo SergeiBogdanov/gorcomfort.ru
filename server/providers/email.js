@@ -118,7 +118,7 @@ function buildLeadText(lead, siteUrl) {
     `ID: ${lead.id || "Не указан"}`,
     `Тип заявки: ${typeLabel}`,
     `Имя: ${lead.name}`,
-    `Телефон: ${lead.phone}`,
+    `Телефон: +${lead.phone}`,
     `Услуга: ${lead.service || "Не указана"}`,
     `Комментарий: ${lead.message || "Не указан"}`,
     `Страница: ${pageLabel}`,
@@ -151,7 +151,7 @@ function buildLeadHtml(lead, siteUrl) {
     [
       "Телефон",
       phoneHref
-        ? `<a href="${escapeHtml(phoneHref)}" style="color:#0b5ed7;text-decoration:none;">${escapeHtml(
+        ? `<a href="${escapeHtml(phoneHref)}" style="color:#0b5ed7;text-decoration:underline;">+${escapeHtml(
             lead.phone
           )}</a>`
         : escapeHtml(lead.phone || "Не указан"),
