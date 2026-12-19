@@ -1,7 +1,10 @@
 {
+  "consentVersion": "2026-12-19.1",
   "business": {
     "siteUrl": "https://sergeibogdanov.github.io/gorcomfort.ru/",
     "name": "Городской комфорт",
+    "inn": "5259069224",
+    "legalAddress": "603035, г. Нижний Новгород, ул. Ярошенко, д. 7, кв. 3",
     "city": "Нижний Новгород",
     "region": "Нижегородская область",
     "primaryPhone": "+79040502111",

@@ -9,11 +9,13 @@ function initCouponModal() {
   const nameInput = modal.querySelector('input[name="couponName"]');
   const phoneInput = modal.querySelector('input[name="couponPhone"]');
   const submitButton = form?.querySelector(".coupon-form__submit");
-  const feedback = ensureFormFeedback(form, true, ".coupon-form__policy");
+  const agreeInput = form?.querySelector('input[name="agree"]');
+  const feedback = ensureFormFeedback(form, true);
 
   if (
     !(dialog instanceof HTMLElement) ||
     !(form instanceof HTMLFormElement) ||
+    !(agreeInput instanceof HTMLInputElement) ||
     !(nameInput instanceof HTMLInputElement) ||
     !(phoneInput instanceof HTMLInputElement)
   ) {
@@ -120,6 +122,12 @@ function initCouponModal() {
       return;
     }
 
+    if (!agreeInput.checked) {
+      agreeInput.focus();
+      agreeInput.reportValidity();
+      return;
+    }
+
     try {
       setButtonLoadingState(
         submitButton,
@@ -135,6 +143,7 @@ function initCouponModal() {
 
       await submitLead({
         type: "coupon",
+        consent: readLeadConsent(agreeInput),
         name: nameValue,
         phone: phoneInput.value,
         service: "\u0421\u043A\u0438\u0434\u043A\u0430 1000 \u0440\u0443\u0431\u043B\u0435\u0439 \u043D\u0430 \u043C\u043E\u043D\u0442\u0430\u0436",

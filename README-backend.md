@@ -56,6 +56,7 @@ Send a `POST` request to `/api/leads` with JSON:
 ```json
 {
   "type": "request",
+  "consent": { "accepted": true, "version": "2026-12-19.1" },
   "name": "Иван",
   "phone": "+7 (999) 123-45-67",
   "service": "Монтаж",
@@ -64,3 +65,12 @@ Send a `POST` request to `/api/leads` with JSON:
   "source": "request-modal"
 }
 ```
+
+All three lead types require a boolean `true` and the current `consentVersion` from
+`site/data.json`. Bump that version when changing the consent text, keep the
+corresponding document revision, rebuild the pages and restart the server together.
+
+The server records consent before delivery in `~/.gorcomfort/consents/receipts.jsonl`
+under the server account (`development.jsonl` with `--local`). The directory needs
+private, persistent, writable storage. A receipt records submission, not delivery.
+Link receipts to emails by lead ID and include them in retention and deletion procedures.

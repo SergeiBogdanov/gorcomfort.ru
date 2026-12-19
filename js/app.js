@@ -246,10 +246,6 @@ function initQuoteCartBar() {
                   </label>
                 </div>
                 <div class="request-form__bottom quote-cart-form__bottom">
-                  <label class="request-form__agree">
-                    <input class="request-form__checkbox" type="checkbox" name="cartAgree" required />
-                    <span class="request-form__agree-text">Согласие на обработку персональных данных</span>
-                  </label>
                   <div class="request-form__actions quote-cart-form__actions">
                     <button class="button button--orange button--full request-form__submit quote-cart-form__submit" type="submit" data-quote-cart-submit>
                       Отправить заявку
@@ -263,6 +259,11 @@ function initQuoteCartBar() {
       </div>
     `;
 
+    const consent = document.querySelector("[data-request-modal] .lead-consent").cloneNode(true);
+    const cartCheckbox = consent.querySelector('input[name="agree"]');
+    cartCheckbox.name = "cartAgree";
+    cartCheckbox.checked = false;
+    modal.querySelector(".quote-cart-form__bottom").prepend(consent);
     body.appendChild(modal);
 
     const itemsContainer = modal.querySelector("[data-quote-cart-items]");
@@ -720,6 +721,7 @@ function initQuoteCartBar() {
 
     const payload = {
       type: "cart",
+      consent: readLeadConsent(agreeInput),
       name: contact.name,
       phone: contact.phone,
       service: "Покупка из магазина",

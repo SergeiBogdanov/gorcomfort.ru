@@ -13,9 +13,7 @@
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:title" content="Страница не найдена | Городской комфорт" />
   <meta property="og:description" content="Возможно, ссылка устарела или адрес введен с ошибкой." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/roboto.css" />
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/components.css" />
@@ -149,6 +147,10 @@
       </div>
       <div class="site-footer__bottom">
         <p class="site-footer__copy">© Городской комфорт, 2026. Все права защищены.</p>
+        <div class="site-footer__legal">
+          <a href="./privacy.html">Политика обработки персональных данных</a>
+          <a href="./consent.html">Согласие на обработку персональных данных</a>
+        </div>
         <p class="site-footer__meta">Нижний Новгород и Нижегородская область</p>
       </div>
     </div>
@@ -192,10 +194,12 @@
             </label>
           </div>
           <div class="request-form__bottom">
-            <label class="request-form__agree">
-              <input class="request-form__checkbox" type="checkbox" name="agree" required />
-              <span class="request-form__agree-text">Я согласен на обработку персональных данных для связи по заявке</span>
-            </label>
+            <div class="lead-consent">
+  <label class="request-form__agree">
+    <input class="request-form__checkbox" type="checkbox" name="agree" value="2026-12-19.1" required autocomplete="off" />
+    <span class="request-form__agree-text">Я подтверждаю ознакомление и даю <a href="./consent.html" target="_blank" rel="noopener">Согласие на обработку</a> моих персональных данных в порядке и на условиях, указанных в <a href="./privacy.html" target="_blank" rel="noopener">Политике обработки персональных данных</a></span>
+  </label>
+</div>
             <div class="request-form__actions">
               <button class="button button--orange request-form__submit" type="submit">Отправить заявку</button>
             </div>

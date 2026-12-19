@@ -2,13 +2,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const { business, navigation } = require("../site/data.json");
+const { business, navigation, consentVersion } = require("../site/data.json");
 const pageAssets = {
   "index.html": { styles: ["home", "coupon"], scripts: ["slider", "faq", "coupon"] },
   "shop.html": { styles: ["sections", "shop"], scripts: ["shop"] },
   "services.html": { styles: ["sections", "service-details", "services", "coupon"], scripts: ["coupon"] },
   "useful.html": { styles: ["sections", "service-details", "useful"], scripts: ["useful"] },
   "404.html": { styles: ["not-found"], scripts: [] },
+  "privacy.html": { styles: ["legal"], scripts: [] },
+  "consent.html": { styles: ["legal"], scripts: [] },
 };
 const pages = Object.keys(pageAssets);
 
@@ -90,6 +92,9 @@ const { name, city, region, primaryPhone, secondaryPhone, email, officeStreet, w
 const businessText = {
   siteUrl: business.siteUrl,
   companyName: name,
+  consentVersion,
+  inn: business.inn,
+  legalAddress: business.legalAddress,
   city,
   region,
   primaryPhone,
@@ -127,7 +132,8 @@ const header = renderPartial("header", {
   desktopItems: navigation.map(desktopItem).join("\n"),
   mobileItems: navigation.map(mobileItem).join("\n"),
 });
-const coupon = renderPartial("coupon", {});
+const leadConsent = renderPartial("lead-consent", { consentVersion: escapeHtml(consentVersion) });
+const coupon = renderPartial("coupon", { leadConsent });
 const backToTop = renderPartial("back-to-top", {});
 
 function renderPriceGroups() {
@@ -165,7 +171,7 @@ function renderPriceGroups() {
 function renderPage(page) {
   const source = `site/pages/${page}.tmpl`;
   const assets = pageAssets[page];
-  const styles = ["base", "layout", "components", ...assets.styles, "responsive"]
+  const styles = ["roboto", "base", "layout", "components", ...assets.styles, "responsive"]
     .map((name) => `  <link rel="stylesheet" href="./css/${name}.css" />`).join("\n");
   const scripts = ["utils", "menu", "modal", "back-to-top", "app", ...assets.scripts]
     .map((name) => `  <script src="./js/${name}.js"></script>`).join("\n");
@@ -177,6 +183,7 @@ function renderPage(page) {
     logoDestination: isHome ? "наверх страницы" : "на главную",
   });
   const request = renderPartial("request", {
+    leadConsent,
     messagePlaceholder: isHome || page === "services.html"
       ? "Например: нужна установка кондиционера в квартире 45 м²"
       : "Например: нужна консультация по выбору кондиционера для квартиры 45 м²",

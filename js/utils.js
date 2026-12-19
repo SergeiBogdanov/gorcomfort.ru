@@ -108,6 +108,10 @@ function leadConnectionMessage(signal, checkingPrices = false) {
   return `${reason} ${status} Проверьте соединение и попробуйте ещё раз.`;
 }
 
+function readLeadConsent(input) {
+  return { accepted: input.checked, version: input.value };
+}
+
 async function submitLead(payload, signal = createLeadSignal()) {
   let response;
   let result;

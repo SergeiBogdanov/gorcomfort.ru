@@ -315,6 +315,12 @@
   margin-top: var(--gap-sm);
 }
 
+.request-form__agree-text a {
+  color: var(--brand-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .request-form__agree {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);

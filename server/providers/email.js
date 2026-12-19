@@ -116,6 +116,7 @@ function buildLeadText(lead, siteUrl) {
 
   return [
     `ID: ${lead.id || "Не указан"}`,
+    `Согласие на обработку данных: получено, версия ${lead.consent.version}, ${lead.consent.receivedAt}`,
     `Тип заявки: ${typeLabel}`,
     `Имя: ${lead.name}`,
     `Телефон: +${lead.phone}`,
@@ -146,6 +147,7 @@ function buildLeadHtml(lead, siteUrl) {
 
   const rows = [
     ["ID", lead.id || "Не указан"],
+    ["Согласие на обработку данных", `Получено, версия ${lead.consent.version}, ${lead.consent.receivedAt}`],
     ["Тип заявки", typeLabel],
     ["Имя", lead.name],
     [

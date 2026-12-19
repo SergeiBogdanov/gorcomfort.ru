@@ -501,6 +501,19 @@
   border-top: 1px solid rgba(15, 23, 42, 0.06);
 }
 
+.site-footer__legal {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--brand-blue-dark);
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal a:focus-visible {
+  text-decoration: underline;
+}
+
 .site-footer__copy,
 .site-footer__meta {
   margin: 0;

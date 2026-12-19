@@ -67,6 +67,7 @@ function initRequestModalV2() {
   const successBlock = modal.querySelector("[data-request-success]");
   const successCloseButton = modal.querySelector("[data-request-success-close]");
   const submitButton = form?.querySelector(".request-form__submit");
+  const submitLabel = submitButton?.textContent.trim();
   const feedback = ensureFormFeedback(form, false);
   const nameInput = modal.querySelector('input[name="name"]');
   const phoneInput = modal.querySelector('input[name="phone"]');
@@ -109,7 +110,7 @@ function initRequestModalV2() {
     setButtonLoadingState(
       submitButton,
       false,
-      "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443",
+      submitLabel,
       "\u041E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C..."
     );
   }
@@ -199,7 +200,7 @@ function initRequestModalV2() {
       setButtonLoadingState(
         submitButton,
         true,
-        "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443",
+        submitLabel,
         "\u041E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C..."
       );
       setFormFeedback(
@@ -209,6 +210,7 @@ function initRequestModalV2() {
       );
 
       await submitLead({
+        consent: readLeadConsent(agreeInput),
         type: "request",
         name: nameValue,
         phone: phoneInput instanceof HTMLInputElement ? phoneInput.value : "",
@@ -232,7 +234,7 @@ function initRequestModalV2() {
       setButtonLoadingState(
         submitButton,
         false,
-        "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443",
+        submitLabel,
         "\u041E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C..."
       );
       setFormFeedback(

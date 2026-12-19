@@ -18,6 +18,8 @@ const publicFiles = new Map([
   ["/useful", "useful.html"],
   ["/useful.html", "useful.html"],
   ["/404.html", "404.html"],
+  ["/privacy.html", "privacy.html"],
+  ["/consent.html", "consent.html"],
 ]);
 
 const publicDirectories = ["/assets/", "/css/", "/js/", "/pages/"];
@@ -25,6 +27,7 @@ const publicDirectories = ["/assets/", "/css/", "/js/", "/pages/"];
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".woff2": "font/woff2",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",

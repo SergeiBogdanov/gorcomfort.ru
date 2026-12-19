@@ -751,7 +751,7 @@
     width: 100%;
   }
 
-  .coupon-form__policy {
+  .coupon-form .request-form__agree-text {
     font-size: 0.84rem;
     line-height: 1.5;
   }

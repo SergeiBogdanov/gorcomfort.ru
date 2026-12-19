@@ -1,5 +1,6 @@
 const { validateLeadPayload, finalizeLead } = require("./lead-validator");
 const { deliverLead } = require("./notifications");
+const { recordConsent } = require("./consent-log");
 const { DEDUPE_WINDOW_MS, deliverOnce } = require("./lead-deduplication");
 
 function sendJson(response, statusCode, payload) {
@@ -45,6 +46,7 @@ async function handleLeadRequest(request, response, localMode) {
     const validLeadPayload = validateLeadPayload(payload);
     const { lead, delivery, duplicate } = await deliverOnce(validLeadPayload, async () => {
       const lead = finalizeLead(validLeadPayload);
+      await recordConsent(lead, localMode);
       const delivery = await deliverLead(lead, localMode);
 
       if (!delivery.accepted) {

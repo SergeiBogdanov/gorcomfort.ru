@@ -1,4 +1,5 @@
 const { generateLeadId } = require("./lead-id");
+const { consentVersion } = require("../site/data.json");
 
 class LeadValidationError extends Error {
   constructor(message) {
@@ -26,6 +27,13 @@ function normalizePhone(value) {
 }
 
 function validateLeadPayload(payload) {
+  if (payload?.consent?.accepted !== true) {
+    throw new LeadValidationError("Нужно дать согласие на обработку персональных данных.");
+  }
+  if (!consentVersion || payload.consent.version !== consentVersion) {
+    throw new LeadValidationError("Обновите страницу и ознакомьтесь с актуальным текстом согласия.");
+  }
+
   const type = normalizeString(payload.type);
   const name = normalizeString(payload.name);
   const phone = normalizePhone(payload.phone);
@@ -62,10 +70,12 @@ function validateLeadPayload(payload) {
 }
 
 function finalizeLead(validLeadPayload) {
+  const createdAt = new Date().toISOString();
   return {
     id: generateLeadId(),
     ...validLeadPayload,
-    createdAt: new Date().toISOString(),
+    createdAt,
+    consent: { accepted: true, version: consentVersion, receivedAt: createdAt },
   };
 }
 
