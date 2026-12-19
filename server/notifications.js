@@ -105,16 +105,14 @@ async function deliverLead(lead, localMode) {
     };
   } catch (error) {
     const results = await allResultsPromise;
-    const hasConfiguredChannels = results.some((result) => result.enabled);
-    const successfulChannels = collectChannelNames(results, isSuccessfulResult);
     const failedChannels = collectChannelNames(results, isFailedResult);
 
     logFailedChannels(results);
 
     return {
-      accepted: !hasConfiguredChannels || successfulChannels.length > 0,
+      accepted: false,
       channels: results.filter((result) => result.enabled),
-      successfulChannels,
+      successfulChannels: [],
       failedChannels,
       pendingChannels: [],
     };

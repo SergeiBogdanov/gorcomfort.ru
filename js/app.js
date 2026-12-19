@@ -1,14 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   initBackToTop();
   initMenu();
-  initWorksSlider();
-  initFaq();
   initRequestModalV2();
-  initCouponModal();
   initQuoteCartBar();
-  initAcCalculator();
-  initUsefulArticles();
-  initShopCatalog();
   initAnchorScroll();
 });
 
@@ -76,13 +70,13 @@ function initQuoteCartBar() {
   }
 
   function readCart() {
-    return safeParseCart(window.localStorage.getItem(storageKey))
+    return safeParseCart(localStore.getItem(storageKey))
       .map(normalizeCartItem)
       .filter((item) => item.id);
   }
 
   function writeCart(cart) {
-    window.localStorage.setItem(
+    localStore.setItem(
       storageKey,
       JSON.stringify((Array.isArray(cart) ? cart : []).map(normalizeCartItem))
     );
@@ -101,14 +95,14 @@ function initQuoteCartBar() {
 
   function setLimitWarningState(isVisible) {
     if (isVisible) {
-      window.sessionStorage.setItem(limitFlagKey, "true");
+      sessionStore.setItem(limitFlagKey, "true");
     } else {
-      window.sessionStorage.removeItem(limitFlagKey);
+      sessionStore.removeItem(limitFlagKey);
     }
   }
 
   function isLimitWarningVisible() {
-    return window.sessionStorage.getItem(limitFlagKey) === "true";
+    return sessionStore.getItem(limitFlagKey) === "true";
   }
 
   function canAddUnits(cart, delta) {
@@ -570,7 +564,7 @@ function initQuoteCartBar() {
   }
 
   function isDuplicateLead(signature) {
-    const value = window.sessionStorage.getItem(duplicateKey);
+    const value = sessionStore.getItem(duplicateKey);
     if (!value) return false;
 
     try {
@@ -586,13 +580,56 @@ function initQuoteCartBar() {
   }
 
   function rememberSuccessfulLead(signature) {
-    window.sessionStorage.setItem(
+    sessionStore.setItem(
       duplicateKey,
       JSON.stringify({
         signature,
         timestamp: Date.now(),
       })
     );
+  }
+
+  async function confirmCartPrices(cart, feedback) {
+    let products;
+    try {
+      products = await loadShopProducts();
+    } catch {
+      setFormFeedback(feedback, "Не удалось проверить цены. Попробуйте ещё раз.", "error");
+      return false;
+    }
+
+    if (JSON.stringify(readCart()) !== JSON.stringify(cart)) {
+      setFormFeedback(feedback, "Корзина изменилась. Проверьте состав заявки.", "error");
+      return false;
+    }
+
+    let changed = false;
+    for (const item of cart) {
+      const product = products.find((entry) => entry.id === item.id);
+      if (!product || product.isVisible === false || product.isAvailable === false) {
+        setFormFeedback(feedback, `Товар «${item.title}» недоступен. Удалите его из корзины.`, "error");
+        return false;
+      }
+      const price = Number(product.price);
+      const currency = product.currency || "RUB";
+      if (!Number.isFinite(price) || price <= 0) {
+        setFormFeedback(feedback, "Не удалось проверить цену товара. Попробуйте позже.", "error");
+        return false;
+      }
+      if (item.price !== price || item.currency !== currency) {
+        item.price = price;
+        item.currency = currency;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      writeCart(cart);
+      renderAllCartUi();
+      dispatchCartUpdated();
+      setFormFeedback(feedback, "Цены изменились. Проверьте новую сумму и отправьте заявку ещё раз.", "error");
+    }
+    return !changed;
   }
 
   async function handleCartSubmit(event) {
@@ -653,6 +690,16 @@ function initQuoteCartBar() {
       agreeInput.focus();
       updateCartSubmitState();
       return;
+    }
+
+    submitButton.dataset.loading = "true";
+    setButtonLoadingState(submitButton, true, "Отправить заявку", "Проверяем цены...");
+    try {
+      if (!(await confirmCartPrices(cart, feedback))) return;
+    } finally {
+      submitButton.dataset.loading = "false";
+      setButtonLoadingState(submitButton, false, "Отправить заявку", "Проверяем цены...");
+      updateCartSubmitState();
     }
 
     const totalQuantity = getItemsCount(cart);
@@ -759,21 +806,9 @@ function initQuoteCartBar() {
       const existingItem = cart.find((item) => item.id === product.id);
 
       if (existingItem) {
-        existingItem.quantity = (Number(existingItem.quantity) || 1) + 1;
+        Object.assign(existingItem, normalizeCartItem(product), { quantity: existingItem.quantity + 1 });
       } else {
-        cart.push({
-          id: product.id,
-          title: product.title || "Товар",
-          price: Number(product.price) || 0,
-          currency: product.currency || "RUB",
-          image:
-            typeof product.image === "string" && product.image.trim()
-              ? product.image
-              : "./assets/images/products/_defaults/conditioner-default.jpg",
-          imageAlt: product.imageAlt || product.title || "Фотография товара",
-          description: product.description || "",
-          quantity: 1,
-        });
+        cart.push(normalizeCartItem({ ...product, quantity: 1 }));
       }
 
       setLimitWarningState(false);
@@ -834,10 +869,99 @@ function initQuoteCartBar() {
   };
 
   window.addEventListener("storage", (event) => {
-    if (event.key === storageKey) {
+    if (event.key === storageKey || event.key === null) {
       renderAllCartUi();
+      dispatchCartUpdated();
     }
   });
 
   renderAllCartUi();
+}
+
+function initAnchorScroll() {
+  const HEADER_GAP = 24;
+
+  function getScrollTarget(element) {
+    if (!(element instanceof HTMLElement)) return null;
+    if (element.id === "top") return element;
+
+    return element.closest("section[id]") || element;
+  }
+
+  function getHeaderOffset() {
+    const header = document.querySelector(".site-header");
+    if (!(header instanceof HTMLElement)) return HEADER_GAP;
+
+    return Math.ceil(header.getBoundingClientRect().height) + HEADER_GAP;
+  }
+
+  function getElementTop(element) {
+    return element.getBoundingClientRect().top + window.scrollY;
+  }
+
+  function scrollToHash(hash, behavior = "smooth") {
+    if (!hash || hash === "#") return false;
+
+    const id = decodeURIComponent(hash.slice(1));
+    const element = document.getElementById(id);
+    const target = getScrollTarget(element);
+
+    if (!(target instanceof HTMLElement)) {
+      return false;
+    }
+
+    const top = target.id === "top" ? 0 : Math.max(0, getElementTop(target) - getHeaderOffset());
+
+    window.scrollTo({
+      top,
+      behavior,
+    });
+
+    return true;
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a[href*='#']") : null;
+    if (!(link instanceof HTMLAnchorElement)) return;
+
+    const url = new URL(link.href, window.location.href);
+    const isSamePage =
+      url.origin === window.location.origin &&
+      url.pathname === window.location.pathname &&
+      url.search === window.location.search;
+
+    if (!isSamePage || !url.hash) return;
+
+    event.preventDefault();
+
+    if (scrollToHash(url.hash)) {
+      window.history.pushState(null, "", url.hash);
+    }
+  });
+
+  if (window.location.hash) {
+    const adjustInitialHash = () => scrollToHash(window.location.hash, "auto");
+
+    requestAnimationFrame(adjustInitialHash);
+    window.addEventListener("load", adjustInitialHash, { once: true });
+    window.setTimeout(adjustInitialHash, 120);
+  }
+
+  window.addEventListener("hashchange", () => {
+    scrollToHash(window.location.hash, "auto");
+  });
+}
+
+async function loadShopProducts() {
+  const response = await fetch("./assets/data/catalog.json", {
+    headers: { Accept: "application/json" },
+    cache: "no-cache",
+  });
+  if (!response.ok) throw new Error("Не удалось загрузить каталог товаров.");
+
+  const products = await response.json();
+  if (!Array.isArray(products) || !products.length) {
+    throw new Error("Список товаров пуст или поврежден.");
+  }
+  return products;
 }

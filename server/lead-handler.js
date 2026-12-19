@@ -1,11 +1,6 @@
 const { validateLeadPayload, finalizeLead } = require("./lead-validator");
 const { deliverLead } = require("./notifications");
-const {
-  DEDUPE_WINDOW_MS,
-  reserveLead,
-  confirmLead,
-  releaseLead,
-} = require("./lead-deduplication");
+const { DEDUPE_WINDOW_MS, deliverOnce } = require("./lead-deduplication");
 
 function sendJson(response, statusCode, payload) {
   response.writeHead(statusCode, {
@@ -48,47 +43,24 @@ async function handleLeadRequest(request, response, localMode) {
   try {
     const payload = await readJsonBody(request);
     const validLeadPayload = validateLeadPayload(payload);
-    const reservation = reserveLead(validLeadPayload);
+    const { lead, delivery, duplicate } = await deliverOnce(validLeadPayload, async () => {
+      const lead = finalizeLead(validLeadPayload);
+      const delivery = await deliverLead(lead, localMode);
 
-    if (!reservation.accepted) {
-      sendJson(response, 200, {
-        ok: true,
-        lead: reservation.existingLead || validLeadPayload,
-        duplicate: true,
-        delivery: {
-          accepted: true,
-          duplicate: true,
-          channels: [],
-          dedupeWindowMs: DEDUPE_WINDOW_MS,
-        },
-      });
-      return;
-    }
-
-    const lead = finalizeLead(validLeadPayload);
-    let deliveryResult;
-
-    try {
-      deliveryResult = await deliverLead(lead, localMode);
-
-      if (deliveryResult.accepted) {
-        confirmLead(reservation.fingerprint, lead);
-      } else {
-        releaseLead(reservation.fingerprint);
+      if (!delivery.accepted) {
         throw new Error("Не удалось отправить заявку. Попробуйте еще раз.");
       }
-    } catch (error) {
-      releaseLead(reservation.fingerprint);
-      throw error;
-    }
+
+      return { lead, delivery };
+    });
 
     sendJson(response, 200, {
       ok: true,
       lead,
-      duplicate: false,
+      duplicate,
       delivery: {
-        ...deliveryResult,
-        duplicate: false,
+        ...delivery,
+        duplicate,
         dedupeWindowMs: DEDUPE_WINDOW_MS,
       },
     });

@@ -40,11 +40,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/layout.css" />
-  <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/sections.css" />
-  <link rel="stylesheet" href="./css/responsive.css" />
+{{styles}}
 </head>
 <body>
 {{header}}
@@ -53,7 +49,7 @@
       <div class="container grid grid--page-hero page-hero__grid">
         <div class="page-hero__media">
           <div class="media media--hero page-hero__image-wrap">
-            <img
+            <img width="1600" height="1200" fetchpriority="high"
               class="media__image page-hero__image"
               src="./assets/images/site/heroes/services.jpg"
               alt="Кондиционер для квартиры, дома и офиса"
@@ -168,164 +164,7 @@
         </div>
 
         <div class="services-catalog__groups">
-          <article class="price-group">
-            <div class="price-group__head">
-              <p class="price-group__eyebrow">Монтаж кондиционеров</p>
-              <h3 class="price-group__title">Базовые монтажные работы</h3>
-            </div>
-            <div class="price-group__list">
-              <div class="price-item">
-                <p class="price-item__service">Монтаж кондиционера с трассой до 5 метров (модель 07-09)</p>
-                <p class="price-item__price">15 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж стороннего кондиционера с трассой до 5 метров (модель 07-09)</p>
-                <p class="price-item__price">17 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж кондиционера с трассой до 5 метров (модель 12-15)</p>
-                <p class="price-item__price">18 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж кондиционера с трассой до 5 метров (модель 16-18)</p>
-                <p class="price-item__price">20 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж кондиционера с трассой до 5 метров (модель 21-24-28)</p>
-                <p class="price-item__price">23 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж кассетного, напольно-потолочного кондиционера (все модели)</p>
-                <p class="price-item__price">По расчету</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж мульти-сплит системы (учитывается количество блоков, мощность и длина трассы)</p>
-                <p class="price-item__price">От 25 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж промышленного оборудования (VRV/VRF, чиллер-фанкойл и т.д.)</p>
-                <p class="price-item__price">По расчету</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="price-group">
-            <div class="price-group__head">
-              <p class="price-group__eyebrow">Дополнительные работы</p>
-              <h3 class="price-group__title">Что может повлиять на итоговую стоимость</h3>
-            </div>
-            <div class="price-group__list">
-              <div class="price-item">
-                <p class="price-item__service">Прокладка дополнительного 1 метра трассы для кондиционера (модель 07-09)</p>
-                <p class="price-item__price">1 800 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Прокладка дополнительного 1 метра трассы для кондиционера (модель 12-18)</p>
-                <p class="price-item__price">2 200 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Прокладка дополнительного 1 метра трассы для кондиционера (модель 24-28)</p>
-                <p class="price-item__price">3 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Выезд инженера на объект (возвращается при покупке)</p>
-                <p class="price-item__price">2 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Выезд на монтаж за пределы города Н. Новгорода, стоимость за 1 км пути в обе стороны</p>
-                <p class="price-item__price">15 руб/км.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Установка кондиционера в два этапа</p>
-                <p class="price-item__price">+ 2 500 руб. к монтажу</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Штробление одного метра стены под трассу (пеноблок / кирпич / бетон)</p>
-                <p class="price-item__price">1 000 / 1 500 / 2 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Дополнительное отверстие диаметром до 40 мм</p>
-                <p class="price-item__price">1 300 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Подъем оборудования без лифта (свыше 5-го этажа, за каждый этаж)</p>
-                <p class="price-item__price">200 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж оборудования на лестнице (высота до 3 метров)</p>
-                <p class="price-item__price">+ 1 500 руб. к монтажу</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж оборудования на лестнице (высота до 5 метров)</p>
-                <p class="price-item__price">+ 2 500 руб. к монтажу</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Автовышка, высота до 16 метров</p>
-                <p class="price-item__price">от 2 500 руб/ч.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Доставка, сборка туры (1 день)</p>
-                <p class="price-item__price">5 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Монтаж декоративного ПВХ короба (с материалом)</p>
-                <p class="price-item__price">1 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Установка проточной дренажной помпы</p>
-                <p class="price-item__price">3 500 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Установка зимнего комплекта с оборудованием</p>
-                <p class="price-item__price">9 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Установка защитного козырька (только работа)</p>
-                <p class="price-item__price">2 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Установка антивандальной решетки (только работа)</p>
-                <p class="price-item__price">3 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Пайка МАР газом одного соединения</p>
-                <p class="price-item__price">800 руб.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="price-group">
-            <div class="price-group__head">
-              <p class="price-group__eyebrow">Сервис и демонтаж</p>
-              <h3 class="price-group__title">Обслуживание, демонтаж и подготовка оборудования</h3>
-            </div>
-            <div class="price-group__list">
-              <div class="price-item">
-                <p class="price-item__service">Техническое обслуживание кондиционера</p>
-                <p class="price-item__price">2 500 - 4 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Демонтаж кондиционера 07-09-12</p>
-                <p class="price-item__price">4 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Демонтаж кондиционера 18-24</p>
-                <p class="price-item__price">6 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Демонтаж кондиционера 30-36</p>
-                <p class="price-item__price">8 000 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Демонтаж межблочной трассы</p>
-                <p class="price-item__price">250 руб.</p>
-              </div>
-              <div class="price-item">
-                <p class="price-item__service">Демонтаж кронштейна</p>
-                <p class="price-item__price">300 руб.</p>
-              </div>
-            </div>
-          </article>
+{{priceGroups}}
         </div>
 
         <div class="services-catalog__cta">
@@ -343,13 +182,6 @@
 {{request}}
 {{coupon}}
 {{backToTop}}
-  <script src="./js/utils.js"></script>
-  <script src="./js/menu.js"></script>
-  <script src="./js/slider.js"></script>
-  <script src="./js/faq.js"></script>
-  <script src="./js/modal.js"></script>
-  <script src="./js/back-to-top.js"></script>
-  <script src="./js/page.js"></script>
-  <script src="./js/app.js"></script>
+{{scripts}}
 </body>
 </html>

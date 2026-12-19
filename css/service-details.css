@@ -1,0 +1,70 @@
+.price-group__eyebrow,
+.installation-card__eyebrow,
+.ac-calculator__result-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin: 0 0 14px;
+  color: var(--brand-orange);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ac-calculator__result-eyebrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+}
+
+.price-group__eyebrow::after,
+.installation-card__eyebrow::after,
+.ac-calculator__result-eyebrow::after {
+  content: none;
+}
+
+.ac-calculator__form,
+.ac-calculator__result,
+.price-group,
+.installation-card {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 18px 44px rgba(20, 40, 90, 0.08);
+}
+
+.ac-calculator__result-list,
+.installation-card__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.ac-calculator__result-title,
+.price-group__title,
+.installation-card__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.ac-calculator__result-text,
+.installation-card__text {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}

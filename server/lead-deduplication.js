@@ -26,61 +26,36 @@ function cleanupExpiredLeads(now) {
   });
 }
 
-function reserveLead(lead) {
-  const now = Date.now();
-  cleanupExpiredLeads(now);
+async function deliverOnce(lead, send) {
+  cleanupExpiredLeads(Date.now());
 
   const fingerprint = buildLeadFingerprint(lead);
-  const existingEntry = leadCache.get(fingerprint);
+  const existing = leadCache.get(fingerprint);
 
-  if (existingEntry && existingEntry.expiresAt > now) {
+  if (existing) {
+    const { lead: confirmedLead } = await existing.delivery;
     return {
-      accepted: false,
-      fingerprint,
+      lead: confirmedLead,
       duplicate: true,
-      status: existingEntry.status,
-      retryAfterMs: existingEntry.expiresAt - now,
-      existingLead: existingEntry.lead || null,
+      delivery: { accepted: true, channels: [] },
     };
   }
 
-  leadCache.set(fingerprint, {
-    status: "pending",
-    expiresAt: now + DEDUPE_WINDOW_MS,
-    lead: null,
-  });
+  // Срок защиты от повторов отсчитываем только после успешной доставки.
+  const entry = { delivery: send(), expiresAt: Infinity };
+  leadCache.set(fingerprint, entry);
 
-  return {
-    accepted: true,
-    fingerprint,
-    duplicate: false,
-    existingLead: null,
-  };
-}
-
-function confirmLead(fingerprint, lead) {
-  if (!fingerprint) {
-    return;
+  try {
+    const result = await entry.delivery;
+    entry.expiresAt = Date.now() + DEDUPE_WINDOW_MS;
+    return { ...result, duplicate: false };
+  } catch (error) {
+    leadCache.delete(fingerprint);
+    throw error;
   }
-
-  leadCache.set(fingerprint, {
-    status: "sent",
-    expiresAt: Date.now() + DEDUPE_WINDOW_MS,
-    lead: lead || null,
-  });
-}
-
-function releaseLead(fingerprint) {
-  if (!fingerprint) {
-    return;
-  }
-
-  leadCache.delete(fingerprint);
 }
 
 module.exports = {
   DEDUPE_WINDOW_MS,
-  reserveLead,
-  confirmLead,
-  releaseLead,
+  deliverOnce,
 };

@@ -1,4 +1,39 @@
-﻿function sanitizePersonName(value) {
+﻿function createBrowserStorage(name) {
+  const memory = new Map();
+  let useMemory = false;
+
+  function write(key, value) {
+    memory.set(key, value);
+    if (useMemory) return;
+
+    try {
+      if (value === null) window[name].removeItem(key);
+      else window[name].setItem(key, value);
+    } catch {
+      useMemory = true;
+    }
+  }
+
+  return {
+    getItem(key) {
+      if (!useMemory) {
+        try {
+          memory.set(key, window[name].getItem(key));
+        } catch {
+          useMemory = true;
+        }
+      }
+      return memory.get(key) ?? null;
+    },
+    setItem: write,
+    removeItem: (key) => write(key, null),
+  };
+}
+
+const localStore = createBrowserStorage("localStorage");
+const sessionStore = createBrowserStorage("sessionStorage");
+
+function sanitizePersonName(value) {
   return value.replace(/[^\p{Script=Latin}\p{Script=Cyrillic}\s-]/gu, "");
 }
 

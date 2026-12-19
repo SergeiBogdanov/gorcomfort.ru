@@ -15,11 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/layout.css" />
-  <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/sections.css" />
-  <link rel="stylesheet" href="./css/responsive.css" />
+{{styles}}
 </head>
 <body>
 {{header}}
@@ -29,7 +25,7 @@
       <div class="container grid grid--page-hero page-hero__grid">
         <div class="page-hero__media">
           <div class="media media--hero page-hero__image-wrap">
-            <img class="media__image page-hero__image" src="./assets/images/site/heroes/shop.jpg" alt="Подбор кондиционеров" />
+            <img width="1600" height="1202" fetchpriority="high" class="media__image page-hero__image" src="./assets/images/site/heroes/shop.jpg" alt="Подбор кондиционеров" />
           </div>
         </div>
         <div class="page-hero__content">
@@ -165,7 +161,7 @@
         <div class="product-modal__visual">
           <span class="product-modal__badge" data-product-modal-availability hidden>Нет в наличии</span>
           <div class="product-modal__media">
-            <img class="product-modal__image" data-product-modal-image src="./assets/images/products/_defaults/conditioner-default.jpg" alt="Кондиционер" />
+            <img loading="lazy" decoding="async" class="product-modal__image" data-product-modal-image alt="Кондиционер" />
           </div>
         </div>
         <div class="product-modal__info">
@@ -196,13 +192,6 @@
 {{request}}
 
 {{backToTop}}
-  <script src="./js/utils.js"></script>
-  <script src="./js/menu.js"></script>
-  <script src="./js/slider.js"></script>
-  <script src="./js/faq.js"></script>
-  <script src="./js/modal.js"></script>
-  <script src="./js/back-to-top.js"></script>
-  <script src="./js/page.js"></script>
-  <script src="./js/app.js"></script>
+{{scripts}}
 </body>
 </html>

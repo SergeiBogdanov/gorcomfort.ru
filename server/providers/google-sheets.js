@@ -36,22 +36,26 @@ function buildLeadPageLabel(page, siteUrl) {
   return pagePath ? `${normalizedSiteUrl}${pagePath}` : normalizedSiteUrl;
 }
 
-function formatLeadDateTime(value) {
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return value || "Не указано";
-  }
-
-  return new Intl.DateTimeFormat("ru-RU", {
+const moscowTime = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Moscow",
+    hourCycle: "h23",
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-  }).format(date);
+});
+
+function toSheetDateTime(value) {
+  const parts = Object.fromEntries(
+    moscowTime.formatToParts(new Date(value)).map(({ type, value }) => [type, value])
+  );
+  // Sheets хранит местное время как число дней с 30 декабря 1899 года.
+  const localTime = Date.UTC(
+    parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second
+  );
+  return (localTime - Date.UTC(1899, 11, 30)) / 86_400_000;
 }
 
 function escapeFormulaValue(value) {
@@ -77,22 +81,25 @@ function getLeadTypeLabel(type) {
 
 function buildLeadRow(lead, siteUrl) {
   const pageLabel = buildLeadPageLabel(lead.page, siteUrl);
+  const text = (value) => ({ userEnteredValue: { stringValue: String(value ?? "") } });
 
   return [
-    lead.id || "",
-    formatLeadDateTime(lead.createdAt),
-    getLeadTypeLabel(lead.type),
-    lead.name || "",
-    lead.phone || "",
-    lead.service || "",
-    lead.message || "",
-    pageLabel
-      ? buildHyperlinkFormula(
+    text(lead.id),
+    { userEnteredValue: { numberValue: toSheetDateTime(lead.createdAt) } },
+    text(getLeadTypeLabel(lead.type)),
+    text(lead.name),
+    text(lead.phone),
+    text(lead.service),
+    text(lead.message),
+    {
+      userEnteredValue: {
+        formulaValue: buildHyperlinkFormula(
           pageLabel,
           pageLabel.replace(/^https?:\/\//i, "")
-        )
-      : "",
-    lead.source || "",
+        ),
+      },
+    },
+    text(lead.source),
   ];
 }
 
@@ -145,20 +152,34 @@ async function insertLeadAtTop(sheets, config, rowValues) {
             inheritFromBefore: false,
           },
         },
+        {
+          updateCells: {
+            start: { sheetId, rowIndex: 1, columnIndex: 0 },
+            rows: [{ values: rowValues }],
+            fields: "userEnteredValue",
+          },
+        },
+        {
+          repeatCell: {
+            range: {
+              sheetId,
+              startRowIndex: 1,
+              endRowIndex: 2,
+              startColumnIndex: 1,
+              endColumnIndex: 2,
+            },
+            cell: {
+              userEnteredFormat: {
+                numberFormat: { type: "DATE_TIME", pattern: "dd.mm.yyyy hh:mm:ss" },
+              },
+            },
+            fields: "userEnteredFormat.numberFormat",
+          },
+        },
       ],
     },
   });
 
-  const response = await sheets.spreadsheets.values.update({
-    spreadsheetId: config.spreadsheetId,
-    range: `${config.sheetName}!A2:I2`,
-    valueInputOption: "USER_ENTERED",
-    requestBody: {
-      values: [rowValues],
-    },
-  });
-
-  return response.data;
 }
 
 async function sendGoogleSheetsNotification(lead) {
@@ -180,7 +201,7 @@ async function sendGoogleSheetsNotification(lead) {
   }
 
   const sheets = createSheetsClient(config);
-  const updates = await insertLeadAtTop(
+  await insertLeadAtTop(
     sheets,
     config,
     buildLeadRow(lead, config.siteUrl)
@@ -191,8 +212,8 @@ async function sendGoogleSheetsNotification(lead) {
     enabled: true,
     status: "sent",
     spreadsheetId: config.spreadsheetId,
-    updatedRange: updates.updatedRange || `${config.sheetName}!A2:I2`,
-    updatedRows: updates.updatedRows || 1,
+    updatedRange: `${config.sheetName}!A2:I2`,
+    updatedRows: 1,
   };
 }
 

@@ -273,4 +273,4 @@
   renderStatic();
 }
 
-
+document.addEventListener("DOMContentLoaded", initWorksSlider);

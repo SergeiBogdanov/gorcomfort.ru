@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/not-found.css" />
   <link rel="stylesheet" href="./css/responsive.css" />
 </head>
 <body class="not-found-page">
   <header class="site-header" id="top">
     <div class="container site-header__inner">
       <a class="site-logo" href="./index.html" aria-label="Городской комфорт, на главную">
-        <img class="site-logo__image" src="./assets/images/brand/logo.png" alt="Городской комфорт" />
+        <img width="831" height="290" class="site-logo__image" src="./assets/images/brand/logo.png" alt="Городской комфорт" />
       </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <div class="site-nav__item site-nav__item--dropdown" data-nav-dropdown>
@@ -119,7 +119,7 @@
             </div>
           </div>
           <div class="not-found__media" aria-hidden="true">
-            <img class="not-found__image" src="./assets/images/site/errors/404.jpg" alt="" />
+            <img width="1600" height="1200" fetchpriority="high" class="not-found__image" src="./assets/images/site/errors/404.jpg" alt="" />
           </div>
         </div>
       </div>
@@ -131,7 +131,7 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="site-footer__logo" href="./index.html" aria-label="Городской комфорт, на главную">
-            <img class="site-footer__logo-image" src="./assets/images/brand/logo.png" alt="Городской комфорт" />
+            <img width="831" height="290" class="site-footer__logo-image" src="./assets/images/brand/logo.png" alt="Городской комфорт" />
           </a>
           <p class="site-footer__text">Подбор, продажа, монтаж, обслуживание и ремонт кондиционеров для квартир, домов, офисов и коммерческих помещений в Нижнем Новгороде и области.</p>
         </div>
@@ -179,10 +179,10 @@
               <span class="form-label request-form__label">Какая услуга вам нужна</span>
               <select class="form-input form-select request-form__input request-form__select" name="service">
                 <option value="" selected disabled>Выберите вариант</option>
-                <option value="Подбор, покупка и монтаж">Подбор, покупка и монтаж</option>
-                <option value="Только монтаж">Только монтаж</option>
-                <option value="Обслуживание и ремонт">Обслуживание и ремонт</option>
-                <option value="Другое">Другое</option>
+                <option value="purchase-installation">Подбор, покупка и монтаж</option>
+                <option value="installation">Только монтаж</option>
+                <option value="maintenance-repair">Обслуживание и ремонт</option>
+                <option value="other">Другое</option>
               </select>
             </label>
             <label class="form-field form-field--full request-form__field request-form__field--full">
@@ -226,11 +226,8 @@
   </button>
   <script src="./js/utils.js"></script>
   <script src="./js/menu.js"></script>
-  <script src="./js/slider.js"></script>
-  <script src="./js/faq.js"></script>
   <script src="./js/modal.js"></script>
   <script src="./js/back-to-top.js"></script>
-  <script src="./js/page.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
